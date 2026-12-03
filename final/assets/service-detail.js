@@ -12,6 +12,11 @@ const serviceVisuals = {
 const pageName = window.location.pathname.split("/").pop();
 const heroGrid = document.querySelector(".service-detail-grid");
 
+for (const link of document.querySelectorAll('a.btn[href="../index.html#configurateur"]')) {
+  link.href = "../index.html#contact";
+  link.textContent = "Demander une estimation";
+}
+
 if (heroGrid && serviceVisuals[pageName]) {
   const visual = document.createElement("figure");
   visual.className = "service-product-visual";

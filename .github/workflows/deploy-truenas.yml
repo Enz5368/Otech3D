@@ -36,6 +36,7 @@ jobs:
         run: |
           npm run build
           npm run build:production
+          npm run smoke:production
 
       - name: Valider les fichiers de deploiement
         run: |

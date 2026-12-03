@@ -134,13 +134,20 @@
   .add-request-button:hover { transform:translateY(-3px); filter:brightness(1.06); box-shadow:0 20px 44px rgba(0,113,227,.35); }
   .add-request-button:active { transform:translateY(0) scale(.985); }
   @media(max-width:700px){
-    #ot-intro{height:195vh}
-    #root{margin-top:-100vh}
-    #services{padding-top:1.5rem}
-    #services .service-tabs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:.25rem;scrollbar-width:none}
-    #services .service-tabs::-webkit-scrollbar{display:none}
+    html,body{max-width:100%;overflow-x:hidden}
+    #accueil{overflow:hidden}
+    #accueil>.relative{display:block}
+    #accueil h1{max-width:100%;font-size:clamp(2rem,10vw,2.6rem)!important;line-height:1.05;overflow-wrap:anywhere}
+    #accueil p{max-width:100%;overflow-wrap:anywhere}
+    #accueil aside{grid-template-columns:minmax(0,1fr)!important;padding-left:1.25rem}
+    header nav{gap:1rem}
+    header button[aria-controls="main-navigation"]{display:flex!important}
+    header #main-navigation.hidden{display:none!important}
+    header #main-navigation.flex{display:flex!important;flex-direction:column}
+    #services{min-height:auto;padding-top:2.5rem}
+    #services .service-tabs{flex-wrap:wrap;overflow:visible}
     #services .service-filter{flex:0 0 auto}
-    .service-product-card{min-height:min(350px,48vh)}
+    .service-product-card{min-height:auto}
     .service-media{aspect-ratio:2/1}
   }
   /* Portable : la première rangée de services tient entièrement dans le viewport. */
@@ -208,6 +215,28 @@
       line-height:1.25;
     }
   }
+  /* Géométrie et typographie inspirées des espaces MaChambre, adaptées à OrellanaTech. */
+  #accueil h1, main section h2 { font-family:Georgia,serif; font-weight:400; letter-spacing:-.04em; }
+  #accueil { background:radial-gradient(ellipse at 82% 30%,#183b57,#0b2233 48%,#07141d 85%); }
+  #accueil .relative.mx-auto { border-bottom:1px solid rgba(180,213,239,.25); padding-bottom:1.5rem; }
+  header nav, main section, footer { scroll-margin-top:80px; }
+  header a, header button, header #main-navigation,
+  main a.rounded-full, main button.rounded-full,
+  main .rounded-xl, main .rounded-2xl, main .rounded-lg,
+  footer details, .service-card-link, .service-product-card,
+  .cart-panel, .cart-item, .cart-total, .cart-empty { border-radius:4px !important; }
+  #services { background:#0b2233; }
+  #services .service-filter { border-radius:4px; background:#142f43; border-color:#47647a; }
+  #services .service-filter.is-active { background:#0071e3; border-color:#0071e3; }
+  .service-product-card { background:#102a3c; border:1px solid rgba(177,211,235,.25); box-shadow:none; }
+  .service-card-link:hover, .service-product-card:hover { transform:none; filter:none; box-shadow:none; }
+  .service-card-link:hover .service-product-card { box-shadow:none; border-color:#80bfff; }
+  .service-product-card h3 { font-family:Georgia,serif; font-size:1.25rem; font-weight:400; }
+  #pourquoi .border-t-2 { border:1px solid rgba(20,66,100,.18); background:#f1f6fa; }
+  #fonctionnement li { border-color:rgba(20,66,100,.2); background:#f1f6fa; }
+  #fonctionnement li > span { border-radius:4px; }
+  #realisations a { border-radius:4px; box-shadow:none; }
+  :focus-visible { outline:2px solid #0071e3; outline-offset:3px; }
 </style>
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
@@ -247,6 +276,7 @@
 <script type="text/babel" data-type="module" data-presets="react">
 import React, { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
+import Lenis from "lenis";
 import {
   motion, useScroll, useSpring, useTransform,
   useReducedMotion, useMotionValue, useAnimation,
@@ -471,14 +501,13 @@ function scrollToId(id) {
   const target = document.getElementById(id);
   if (!target) return;
   if (window.__lenis) window.__lenis.scrollTo(target, { offset: -72 });
-  else target.scrollIntoView({ behavior: "smooth", block: "start" });
+  else target.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
 }
 
 function useLenis() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (!window.Lenis) return;
-    const lenis = new window.Lenis({ lerp: 0.11, smoothWheel: true, wheelMultiplier: 1 });
+    const lenis = new Lenis({ lerp: 0.11, smoothWheel: true, wheelMultiplier: 1 });
     window.__lenis = lenis;
     if (window.ScrollTrigger) lenis.on("scroll", window.ScrollTrigger.update);
     let raf;
@@ -574,7 +603,7 @@ function TiltCard({ children, className = "" }) {
   );
 }
 
-function CopyButton({ value, label }) {
+function ContactAction({ value, label, href, actionLabel }) {
   const [copied, setCopied] = useState(false);
   async function handleClick() {
     try {
@@ -590,12 +619,17 @@ function CopyButton({ value, label }) {
     } catch (e) { /* clipboard unavailable, ignore */ }
   }
   return (
-    <button type="button" onClick={handleClick}
-      className={`relative rounded-lg border px-4 py-3 text-left transition-colors ${copied ? "border-brand-cyan bg-brand-cyan/5" : "border-black/10 bg-surface hover:border-brand-cyan/50"}`}>
-      <span className="block text-xs font-bold uppercase tracking-wide text-ink/60">{label}</span>
-      <strong className="block text-ink">{value}</strong>
-      {copied && <span className="absolute right-4 top-4 text-xs font-bold uppercase text-brand-cyan">Copié</span>}
-    </button>
+    <div className={`flex items-center gap-2 rounded-xl border p-1.5 transition-colors ${copied ? "border-brand-cyan bg-brand-cyan/5" : "border-black/10 bg-surface hover:border-brand-cyan/50"}`}>
+      <a href={href} className="min-w-0 flex-1 rounded-lg px-3 py-2 text-left outline-none focus-visible:ring-2 focus-visible:ring-brand-cyan">
+        <span className="block text-xs font-bold uppercase tracking-wide text-ink/60">{label}</span>
+        <strong className="block truncate text-ink">{value}</strong>
+        <span className="mt-1 block text-xs font-semibold text-brand-cyan">{actionLabel}</span>
+      </a>
+      <button type="button" onClick={handleClick} aria-label={`Copier ${label.toLowerCase()}`}
+        className="shrink-0 rounded-lg px-3 py-2 text-xs font-bold text-ink/60 transition hover:bg-white hover:text-brand-cyan focus-visible:ring-2 focus-visible:ring-brand-cyan">
+        {copied ? "Copié" : "Copier"}
+      </button>
+    </div>
   );
 }
 
@@ -643,7 +677,7 @@ function Header() {
   const links = [
     { id: "accueil", label: "Accueil" },
     { id: "services", label: "Services" },
-    { id: "configurateur", label: "Configurateur" },
+    { id: "realisations", label: "Réalisations" },
     { id: "contact", label: "Contact" },
   ];
 
@@ -660,20 +694,20 @@ function Header() {
           <span>OrellanaTech</span>
         </a>
 
-        <button type="button" aria-label="Ouvrir le menu" aria-expanded={menuOpen} onClick={() => setMenuOpen((v) => !v)}
-          className="flex h-10 w-10 flex-col items-center justify-center gap-1.5 rounded-lg border border-black/10 bg-black/5 md:hidden">
+        <button type="button" aria-label={menuOpen ? "Fermer le menu" : "Ouvrir le menu"} aria-expanded={menuOpen} aria-controls="main-navigation" onClick={() => setMenuOpen((v) => !v)}
+          className="flex h-11 w-11 shrink-0 flex-col items-center justify-center gap-1.5 rounded-xl border border-black/15 bg-white text-ink shadow-sm md:hidden">
           <span className="h-0.5 w-5 bg-ink"></span>
           <span className="h-0.5 w-5 bg-ink"></span>
           <span className="h-0.5 w-5 bg-ink"></span>
         </button>
 
-        <div className={`${menuOpen ? "flex" : "hidden"} absolute left-4 right-4 top-[70px] flex-col gap-4 rounded-xl border border-black/10 bg-white p-5 font-semibold text-ink/70 shadow-lg md:static md:flex md:flex-row md:items-center md:gap-6 md:border-0 md:bg-transparent md:p-0 md:shadow-none`}>
+        <div id="main-navigation" className={`${menuOpen ? "flex" : "hidden"} absolute left-4 right-4 top-[70px] flex-col gap-4 rounded-xl border border-black/10 bg-white p-5 font-semibold text-ink/70 shadow-lg md:static md:flex md:flex-row md:items-center md:gap-6 md:border-0 md:bg-transparent md:p-0 md:shadow-none`}>
           {links.map((l) => (
             <a key={l.id} href={`#${l.id}`} onClick={(e) => { e.preventDefault(); go(l.id); }} className="transition-colors hover:text-brand-cyan">{l.label}</a>
           ))}
-          <a href="#configurateur" onClick={(e) => { e.preventDefault(); go("configurateur"); }}
+          <a href="#contact" onClick={(e) => { e.preventDefault(); go("contact"); }}
             className="rounded-full bg-brand-amber px-4 py-2 text-center font-bold text-white shadow-lg shadow-brand-amber/30 transition-transform hover:-translate-y-0.5">
-            Demander un devis gratuit
+            Demander une estimation
           </a>
         </div>
       </nav>
@@ -904,15 +938,15 @@ function Hero({ onVideoReady }) {
 
 function ConversionHero() {
   return (
-    <section className="relative overflow-hidden bg-[#07141d] py-14 text-white sm:py-20">
+    <section id="accueil" className="relative overflow-hidden bg-[#07141d] py-14 text-white sm:py-20">
       <div aria-hidden="true" className="absolute -right-28 -top-24 h-72 w-72 rounded-full bg-brand-cyan/25 blur-3xl" />
       <div className="relative mx-auto grid max-w-6xl gap-10 px-4 lg:grid-cols-[1.2fr_.8fr] lg:items-end">
         <div>
           <p className="text-sm font-semibold text-[#8dc5ff]">Grenoble et alentours · particuliers, indépendants et petites entreprises</p>
-          <h1 className="mt-4 max-w-3xl text-4xl font-extrabold tracking-tight sm:text-6xl">Une aide informatique claire, et des outils numériques qui vous font avancer.</h1>
-          <p className="mt-5 max-w-2xl text-lg leading-8 text-white/70">Dépannage et installation informatique, création de sites web, automatisation et sauvegarde : OrellanaTech vous aide à choisir une solution adaptée, sans jargon ni paiement en ligne.</p>
+          <h1 className="mt-4 max-w-3xl text-4xl font-extrabold tracking-tight sm:text-6xl">Dépannage informatique et création de sites web à Grenoble.</h1>
+          <p className="mt-5 max-w-2xl text-lg leading-8 text-white/70">PC lent, installation à préparer, site à créer ou tâche à automatiser : OrellanaTech vous aide à choisir une solution adaptée, avec une estimation claire avant toute intervention.</p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <a href="#contact" onClick={(e) => { e.preventDefault(); scrollToId("contact"); }} className="rounded-full bg-brand-cyan px-6 py-3.5 text-center font-bold text-white shadow-lg shadow-brand-cyan/25 transition hover:bg-[#0071e3]">Demander un devis gratuit</a>
+            <a href="#contact" onClick={(e) => { e.preventDefault(); scrollToId("contact"); }} className="rounded-full bg-brand-cyan px-6 py-3.5 text-center font-bold text-white shadow-lg shadow-brand-cyan/25 transition hover:bg-[#0071e3]">Demander une estimation gratuite</a>
             <a href="#services" onClick={(e) => { e.preventDefault(); scrollToId("services"); }} className="rounded-full border border-white/25 px-6 py-3.5 text-center font-bold text-white transition hover:bg-white/10">Découvrir les services</a>
           </div>
         </div>
@@ -960,9 +994,9 @@ function ServiceCard({ s, spriteIndex }) {
 function ServicesSection() {
   const [sector, setSector] = useState("informatique");
   const tabs = [
-    { id: "informatique", label: "Informatique" },
-    { id: "web", label: "Sites web" },
-    { id: "outils", label: "Logiciels sur mesure" },
+    { id: "informatique", label: "Assistance informatique" },
+    { id: "web", label: "Web & présence" },
+    { id: "outils", label: "Outils sur mesure" },
     { id: "connecte", label: "Maison connectée" },
     { id: "all", label: "Tout voir" },
   ];
@@ -1022,6 +1056,42 @@ function TrustSection() {
             </Reveal>
           ))}
         </div>
+      </div>
+    </section>
+  );
+}
+
+/* ============================== Processus ============================== */
+
+const PROCESS_STEPS = [
+  { title: "Vous expliquez votre besoin", text: "Par téléphone, email ou avec le formulaire court." },
+  { title: "La solution est clarifiée", text: "Le besoin et l'estimation sont précisés selon le matériel, le déplacement ou le projet." },
+  { title: "Vous confirmez avant toute prestation", text: "Une demande envoyée ne devient jamais une commande sans votre accord." },
+];
+
+function ProcessSection() {
+  return (
+    <section id="fonctionnement" className="bg-white py-20 sm:py-28">
+      <div className="mx-auto max-w-6xl px-4">
+        <Reveal className="max-w-2xl">
+          <p className="text-sm font-bold uppercase tracking-[0.18em] text-brand-cyan">Comment ça se passe</p>
+          <h2 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Une demande simple, une prestation claire.</h2>
+          <p className="mt-3 text-ink/60">Pas besoin de connaître le vocabulaire technique ni de composer une commande : décrivez simplement votre situation.</p>
+        </Reveal>
+        <ol className="mt-8 grid gap-4 md:grid-cols-3">
+          {PROCESS_STEPS.map((step, index) => (
+            <Reveal key={step.title} delay={index * 0.06}>
+              <li className="h-full rounded-2xl border border-black/10 bg-surface p-6">
+                <span className="inline-grid h-9 w-9 place-items-center rounded-full bg-brand-cyan font-extrabold text-white">{index + 1}</span>
+                <h3 className="mt-5 text-lg font-bold text-ink">{step.title}</h3>
+                <p className="mt-2 text-sm leading-6 text-ink/65">{step.text}</p>
+              </li>
+            </Reveal>
+          ))}
+        </ol>
+        <Reveal delay={0.12} className="mt-8">
+          <a href="#contact" onClick={(e) => { e.preventDefault(); scrollToId("contact"); }} className="inline-flex rounded-full bg-ink px-6 py-3.5 font-bold text-white transition hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-cyan focus-visible:ring-offset-2">Expliquer mon besoin</a>
+        </Reveal>
       </div>
     </section>
   );
@@ -1435,8 +1505,8 @@ function ContactSection({ cart, summary }) {
           </div>
 
           <div className="mt-8 grid gap-3">
-            <CopyButton value="07 59 72 78 56" label="Téléphone" />
-            <CopyButton value="orellanatech37@gmail.com" label="Email" />
+            <ContactAction value="07 59 72 78 56" label="Téléphone" href="tel:+33759727856" actionLabel="Appeler maintenant" />
+            <ContactAction value="orellanatech37@gmail.com" label="Email" href="mailto:orellanatech37@gmail.com" actionLabel="Écrire un email" />
           </div>
         </Reveal>
 
@@ -1486,18 +1556,6 @@ function ContactSection({ cart, summary }) {
 
 /* ============================== Footer ============================== */
 
-function FooterCopy({ value }) {
-  const [copied, setCopied] = useState(false);
-  async function handleClick() {
-    try {
-      if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(value);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1400);
-    } catch (e) { /* clipboard unavailable, ignore */ }
-  }
-  return <button type="button" onClick={handleClick} className="font-bold text-brand-cyan hover:underline">{copied ? "Copié" : value}</button>;
-}
-
 function Footer() {
   return (
     <footer className="bg-surface py-10 text-ink/60">
@@ -1507,8 +1565,8 @@ function Footer() {
           <p className="mt-1">Services informatiques, sites web, logiciels sur mesure, setup, NAS et maison connectée.</p>
         </div>
         <div className="flex flex-wrap gap-4">
-          <FooterCopy value="07 59 72 78 56" />
-          <FooterCopy value="orellanatech37@gmail.com" />
+          <a href="tel:+33759727856" className="font-bold text-brand-cyan hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-cyan">07 59 72 78 56</a>
+          <a href="mailto:orellanatech37@gmail.com" className="font-bold text-brand-cyan hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-cyan">orellanatech37@gmail.com</a>
         </div>
       </div>
       <div className="mx-auto mt-6 grid max-w-6xl gap-3 border-t border-black/10 px-4 pt-6 sm:grid-cols-3">
@@ -1546,6 +1604,7 @@ function App() {
         <ConversionHero />
         <ServicesSection />
         <TrustSection />
+        <ProcessSection />
         <PortfolioSection />
         <ConfiguratorSection cartApi={cartApi} />
         <AboutSection />
@@ -1560,7 +1619,6 @@ function App() {
 createRoot(document.getElementById("root")).render(<App />);
 </script>
 
-<script src="https://unpkg.com/lenis@1.3.11/dist/lenis.min.js"></script>
 <script src="https://unpkg.com/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://unpkg.com/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script>

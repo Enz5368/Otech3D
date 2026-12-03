@@ -1,6 +1,8 @@
 import { cp, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { dirname, join, resolve } from "node:path";
 import { build, transform } from "esbuild";
+import postcss from "postcss";
+import tailwindcss from "tailwindcss";
 
 const projectRoot = resolve(import.meta.dirname, "..");
 const sourceRoot = join(projectRoot, "final");
@@ -46,8 +48,24 @@ async function copy(relativePath) {
 await rm(outputRoot, { recursive: true, force: true });
 await mkdir(join(outputRoot, "assets"), { recursive: true });
 
+const tailwindInput = await readFile(join(sourceRoot, "tailwind-input.css"), "utf8");
+const compiledTailwind = await postcss([
+  tailwindcss({ config: join(projectRoot, "tailwind.production.config.cjs") }),
+]).process(tailwindInput, { from: join(sourceRoot, "tailwind-input.css") });
+const minifiedTailwind = await transform(compiledTailwind.css, {
+  loader: "css",
+  minify: true,
+  legalComments: "none",
+});
+await writeFile(join(outputRoot, "tailwind.css"), minifiedTailwind.code, "utf8");
+
 let html = await readFile(join(sourceRoot, "index.html"), "utf8");
 html = html
+  .replace(
+    /<script src="https:\/\/cdn\.tailwindcss\.com"><\/script>\s*<script>[\s\S]*?<\/script>/,
+    '<link rel="stylesheet" href="tailwind.css">',
+  )
+  .replace(/<script type="importmap">[\s\S]*?<\/script>/, "")
   .replace(
     /\/\* ============================== Loader ============================== \*\/[\s\S]*?(?=\/\* ============================== Header ============================== \*\/)/,
     "",
