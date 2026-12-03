@@ -968,11 +968,10 @@ const SERVICE_IMAGES = [
   "service-maxsono-hd.png", "service-lawyer-hd.png", "service-software-hd.png", "service-smart-home-hd.png"
 ];
 
-function ServiceCard({ s, spriteIndex }) {
+function ServiceCard({ s, spriteIndex, onAdd }) {
   const imagePath = `assets/${SERVICE_IMAGES[spriteIndex]}`;
   return (
-    <a href={s.href} target={s.external ? "_blank" : undefined} rel={s.external ? "noopener noreferrer" : undefined}
-      className="service-card-link" aria-label={`${s.title} — ${s.linkLabel || "Voir la page du service"}`}>
+    <div className="service-card-link">
       <TiltCard className={`service-product-card h-full ${s.example ? "is-example" : ""}`}>
       <div className="flex h-full flex-col">
         <div className="service-media" style={{ "--service-image": `url("${imagePath}")` }}>
@@ -983,16 +982,25 @@ function ServiceCard({ s, spriteIndex }) {
         <h3 className="font-semibold text-white">{s.title}</h3>
         {s.price && <p className="font-bold text-white">{s.price}</p>}
         <p className="flex-1 text-sm text-white/55">{s.desc}</p>
-        <span className="mt-1 font-semibold text-[#2997ff]">{s.linkLabel || "Voir la page du service"} <span className="service-link-arrow">›</span></span>
+        <div className="mt-1 flex flex-wrap items-center justify-between gap-3">
+          <a href={s.href} target={s.external ? "_blank" : undefined} rel={s.external ? "noopener noreferrer" : undefined} className="font-semibold text-[#2997ff]">{s.linkLabel || "Voir la page du service"} <span className="service-link-arrow">›</span></a>
+          {!s.external && !s.example && <button type="button" onClick={() => onAdd(s, spriteIndex)} aria-label={`Ajouter ${s.title} au panier`} className="rounded border border-[#80bfff] bg-[#0071e3] px-3 py-2 text-sm font-bold text-white hover:bg-[#005bb9]">+ Panier</button>}
+        </div>
         </div>
       </div>
       </TiltCard>
-    </a>
+    </div>
   );
 }
 
-function ServicesSection() {
+function ServicesSection({ cartApi }) {
   const [sector, setSector] = useState("informatique");
+  const [added, setAdded] = useState("");
+  function addService(service, index) {
+    const startingPrices = [30, 100, 80, 120, 40, 290, 25, null, null, null, 300, 80];
+    cartApi.addItem({ category: service.title, details: "À préciser lors de l'échange", budget: "Non précisé", price: startingPrices[index], priceLabel: service.price, billing: "one-time" });
+    setAdded(`${service.title} ajouté à votre demande.`);
+  }
   const tabs = [
     { id: "informatique", label: "Assistance informatique" },
     { id: "web", label: "Web & présence" },
@@ -1011,6 +1019,7 @@ function ServicesSection() {
           <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">Services</h2>
           <p className="services-intro mt-3">Chaque service est rangé par domaine pour trouver rapidement la prestation adaptée à votre besoin.</p>
         </Reveal>
+        <div role="status" aria-live="polite" className="mb-4 text-sm text-white">{added && <>{added} <a href="#configurateur" onClick={(e) => { e.preventDefault(); scrollToId("configurateur"); }} className="font-bold text-[#8dc5ff] underline">Voir le panier ({cartApi.cart.length})</a></>}</div>
         <Reveal delay={0.05} className="service-tabs mb-4 flex flex-wrap gap-2">
           {tabs.map((t) => (
             <button key={t.id} type="button" onClick={() => setSector(t.id)}
@@ -1022,7 +1031,7 @@ function ServicesSection() {
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {filtered.map((s, i) => (
             <Reveal key={s.title} delay={Math.min(i * 0.05, 0.3)} className="service-showcase">
-              <ServiceCard s={s} spriteIndex={SERVICES.indexOf(s)} />
+              <ServiceCard s={s} spriteIndex={SERVICES.indexOf(s)} onAdd={addService} />
             </Reveal>
           ))}
         </div>
@@ -1602,7 +1611,7 @@ function App() {
       <Header />
       <main>
         <ConversionHero />
-        <ServicesSection />
+        <ServicesSection cartApi={cartApi} />
         <TrustSection />
         <ProcessSection />
         <PortfolioSection />
