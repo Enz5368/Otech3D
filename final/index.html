@@ -434,6 +434,12 @@ const FEATURES = [
 
 const REALISATIONS = [
   {
+    title: "MonEspaceProf",
+    text: "Un espace numérique pour les enseignants.",
+    href: "https://monespaceprof.com/",
+    image: "assets/service-education-hd.png"
+  },
+  {
     title: "Site vitrine événementiel — MaxSono",
     text: "Une vitrine conçue pour présenter les prestations et guider les demandes de réservation.",
     href: "https://maxsono.vercel.app/",
@@ -943,21 +949,16 @@ function ConversionHero() {
   return (
     <section id="accueil" className="relative overflow-hidden bg-[#07141d] py-14 text-white sm:py-20">
       <div aria-hidden="true" className="absolute -right-28 -top-24 h-72 w-72 rounded-full bg-brand-cyan/25 blur-3xl" />
-      <div className="relative mx-auto grid max-w-6xl gap-10 px-4 lg:grid-cols-[1.2fr_.8fr] lg:items-end">
+      <div className="relative mx-auto max-w-6xl px-4">
         <div>
           <p className="text-sm font-semibold text-[#8dc5ff]">Grenoble et alentours · particuliers, indépendants et petites entreprises</p>
           <h1 className="mt-4 max-w-3xl text-4xl font-extrabold tracking-tight sm:text-6xl">Dépannage informatique et création de sites web à Grenoble.</h1>
-          <p className="mt-5 max-w-2xl text-lg leading-8 text-white/70">PC lent, installation à préparer, site à créer ou tâche à automatiser : OrellanaTech vous aide à choisir une solution adaptée, avec une estimation claire avant toute intervention.</p>
+          <p className="mt-5 max-w-2xl text-lg leading-8 text-white/70">Une aide locale pour vos appareils et vos projets numériques.</p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <a href="#contact" onClick={(e) => { e.preventDefault(); scrollToId("contact"); }} className="rounded-full bg-brand-cyan px-6 py-3.5 text-center font-bold text-white shadow-lg shadow-brand-cyan/25 transition hover:bg-[#0071e3]">Demander une estimation gratuite</a>
             <a href="#services" onClick={(e) => { e.preventDefault(); scrollToId("services"); }} className="rounded-full border border-white/25 px-6 py-3.5 text-center font-bold text-white transition hover:bg-white/10">Découvrir les services</a>
           </div>
         </div>
-        <aside className="grid gap-3 border-l border-white/15 pl-5 text-sm text-white/80 sm:grid-cols-3 lg:grid-cols-1">
-          <p><strong className="block text-white">Estimation avant intervention</strong>Le prix et le périmètre sont clarifiés selon votre besoin.</p>
-          <p><strong className="block text-white">Intervention locale ou à distance</strong>Les prestations physiques sont proposées sur Grenoble et alentours.</p>
-          <p><strong className="block text-white">Contact direct</strong>Téléphone, email ou formulaire court selon votre préférence.</p>
-        </aside>
       </div>
     </section>
   );
@@ -1020,7 +1021,7 @@ function ServicesSection({ cartApi }) {
       <div className="relative mx-auto max-w-6xl px-4">
         <Reveal className="mb-4 max-w-xl">
           <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">Services</h2>
-          <p className="services-intro mt-3">Chaque service est rangé par domaine pour trouver rapidement la prestation adaptée à votre besoin.</p>
+          <p className="services-intro mt-3">Choisissez une prestation et ajoutez-la au panier.</p>
         </Reveal>
         <div role="status" aria-live="polite" className="mb-4 text-sm text-white">{added && <>{added} <a href="#panier" onClick={(e) => { e.preventDefault(); scrollToId("panier"); }} className="font-bold text-[#8dc5ff] underline">Voir le panier ({cartApi.cart.length})</a></>}</div>
         <Reveal delay={0.05} className="service-tabs mb-4 flex flex-wrap gap-2">
@@ -1113,13 +1114,13 @@ function ProcessSection() {
 
 function PortfolioSection() {
   return (
-    <section id="realisations" className="bg-[#eef5fb] py-20 sm:py-28">
+    <section id="realisations" className="bg-[#eef5fb] py-16 sm:py-20">
       <div className="mx-auto max-w-6xl px-4">
         <Reveal className="max-w-2xl">
-          <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">Réalisations à découvrir</h2>
-          <p className="mt-3 text-ink/65">Deux projets web accessibles en ligne. Chaque projet répond à un besoin différent : rendre une activité lisible, présenter l’essentiel et faciliter la prise de contact.</p>
+          <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">Réalisations</h2>
+          <p className="mt-3 text-ink/65">Découvrez quelques projets en ligne.</p>
         </Reveal>
-        <div className="mt-8 grid gap-5 md:grid-cols-2">
+        <div className="mt-8 grid gap-5 md:grid-cols-3">
           {REALISATIONS.map((project, index) => (
             <Reveal key={project.title} delay={index * 0.08}>
               <a href={project.href} target="_blank" rel="noopener noreferrer" className="group block overflow-hidden rounded-2xl border border-black/10 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
@@ -1657,12 +1658,8 @@ function App() {
       <main>
         <ConversionHero />
         <ServicesSection cartApi={cartApi} />
-        <TrustSection />
-        <ProcessSection />
         <PortfolioSection />
         <CartSection cartApi={cartApi} />
-        <AboutSection />
-        <FaqSection />
         <ContactSection cart={cartApi.cart} summary={cartApi.summary} />
       </main>
       <Footer />
