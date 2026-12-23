@@ -237,44 +237,27 @@
   #fonctionnement li > span { border-radius:4px; }
   #realisations a { border-radius:4px; box-shadow:none; }
   :focus-visible { outline:2px solid #0071e3; outline-offset:3px; }
-  /* Full-screen editorial rhythm inspired by the reference, with OrellanaTech colors. */
+  /* Direct, low-friction homepage hub. */
   html{scroll-behavior:auto}
   main>section{min-height:calc(100svh - 76px);scroll-margin-top:76px}
-  #accueil{height:calc(100svh - 76px);min-height:620px;display:grid;place-items:center;padding:18px 2.5vw;background:#dce7f0;overflow:hidden}
-  .hero-stage{position:relative;width:min(1440px,100%);height:100%;min-height:584px;overflow:hidden;background:#e8edf1;border:1px solid #cbd6df}
-  .hero-ink{position:absolute;inset:3% 3% auto;height:57%;overflow:hidden;background:#071b29;color:#e5f1fa}
-  .hero-word{position:absolute;left:2.5%;bottom:-.13em;margin:0;color:#e5f1fa;font-family:Inter,Arial,sans-serif;font-size:clamp(58px,13.4vw,188px);font-weight:800;letter-spacing:-.105em;line-height:.78;white-space:nowrap}
-  .hero-topline{position:absolute;z-index:3;top:7%;left:5%;right:5%;display:flex;align-items:center;justify-content:space-between;color:#f5f8fb;font-size:.74rem;letter-spacing:.04em}
-  .hero-wordmark{display:flex;align-items:center;gap:.65rem;font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
-  .hero-mark{display:grid;width:27px;height:27px;place-items:center;border:1px solid #8bc7ff;border-radius:50%;color:#8bc7ff;font-size:.68rem}
-  .hero-topline-links{display:none}
-  .hero-product{position:absolute;z-index:2;top:13%;right:2%;width:57%;height:80%;object-fit:contain;mix-blend-mode:screen}
-  .hero-copy{position:absolute;z-index:4;top:58%;left:6.5%;width:min(42%,520px);color:#071b29}
-  .hero-copy .domain-eyebrow{margin:0 0 .65rem;color:#006ecb;font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
-  #accueil .hero-copy h1{max-width:570px;margin:0;font-family:Inter,Arial,sans-serif;font-size:clamp(2rem,4.2vw,4.1rem);font-weight:750;letter-spacing:-.065em;line-height:.96}
-  .hero-copy p{max-width:430px;margin:.9rem 0 0;color:#405363;font-size:clamp(.92rem,1.15vw,1.08rem);line-height:1.55}
-  .hero-actions{display:flex;flex-wrap:wrap;gap:.65rem;margin-top:1.2rem}
-  .hero-actions a{display:inline-flex;min-height:44px;align-items:center;justify-content:center;padding:.7rem 1rem;border:1px solid #0071e3;background:#0071e3;color:#fff;font-size:.85rem;font-weight:750;text-decoration:none}
-  .hero-actions a+ a{background:transparent;color:#075b9e}
-  .hero-proof{position:absolute;z-index:4;right:5%;bottom:5%;color:#0b2233;font-size:.78rem;line-height:1.35}
-  .hero-proof strong{display:block;color:#071b29;font-size:.83rem}
-  .hero-proof a{color:#006ecb;text-decoration:none}
-  #services{display:grid;align-items:center;padding:clamp(3rem,7vh,6rem) 5vw;background:#0b2233;color:#fff}
-  .domain-hub-inner{width:min(100%,1400px);margin:auto}
-  .domain-heading{display:flex;align-items:end;justify-content:space-between;gap:2rem;margin-bottom:2rem}
-  .domain-eyebrow{margin:0 0 .6rem;color:#8dc5ff;font-size:.75rem;font-weight:700;letter-spacing:.14em}
-  .domain-heading h2{margin:0;font-size:clamp(2.6rem,6vw,5.5rem);line-height:.95}
-  .domain-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
-  .domain-card{position:relative;display:flex;min-height:clamp(220px,32vh,340px);overflow:hidden;align-items:end;padding:clamp(1.25rem,3vw,2.4rem);color:#fff;text-decoration:none;background:#102a3c;border:1px solid #47647a;isolation:isolate}
-  .domain-card::before{position:absolute;inset:0;z-index:-2;content:"";background-image:linear-gradient(0deg,rgba(5,16,24,.96),rgba(5,16,24,.2) 85%),var(--domain-image);background-position:center;background-size:cover;transition:none}
-  .domain-card::after{position:absolute;inset:0;z-index:-1;content:"";border:1px solid transparent;pointer-events:none}
-  .domain-card:hover::after,.domain-card:focus-visible::after{border-color:#80bfff}
-  .domain-card-number{position:absolute;top:1.25rem;left:1.4rem;color:#b9d9f4;font-size:.8rem;font-weight:700;letter-spacing:.12em}
-  .domain-card-copy{max-width:38rem}
-  .domain-card h3{margin:0;font-family:Georgia,serif;font-size:clamp(1.7rem,3vw,3rem);font-weight:400;line-height:1.03}
-  .domain-card p{max-width:34rem;margin:.75rem 0;color:#d4e4f2}
-  .domain-card-link{display:inline-flex;gap:.45rem;align-items:center;margin-top:.4rem;color:#8dc5ff;font-weight:700}
-  .domain-phone{display:block;width:max-content;max-width:100%;margin:1.5rem auto 0;color:#c5d9ea;text-align:center}
+  #accueil{height:calc(100svh - 76px);min-height:600px;display:grid;place-items:center;padding:clamp(24px,5vw,72px);background:#e8f0f6;overflow:visible}
+  .hero-stage{width:min(1200px,100%);display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,.9fr);align-items:center;gap:clamp(32px,6vw,90px)}
+  .hero-copy{position:static;width:auto;color:#102a3c}
+  .hero-copy .domain-eyebrow{margin:0 0 16px;color:#075b9e;font-size:.76rem;font-weight:750;letter-spacing:.08em;text-transform:uppercase}
+  #accueil .hero-copy h1{max-width:620px;margin:0;font-family:Inter,Arial,sans-serif;font-size:clamp(2.7rem,5.5vw,5rem);font-weight:750;letter-spacing:-.055em;line-height:1.02}
+  .hero-copy p{max-width:500px;margin:18px 0 0;color:#43596a;font-size:1.08rem;line-height:1.6}
+  .hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:24px}
+  .hero-actions a{display:inline-flex;min-height:48px;align-items:center;justify-content:center;padding:0 18px;border:1px solid #0071e3;background:#0071e3;color:#fff;font-size:.9rem;font-weight:700;text-decoration:none}
+  .hero-proof{position:static;display:inline-flex;align-items:center;min-height:44px;color:#075b9e;font-size:.9rem;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+  .hero-service-hub{scroll-margin-top:90px;padding:24px 26px;border:1px solid #d5e0e8;background:#fff;color:#102a3c}
+  .hero-service-hub h2{margin:0 0 8px;font-size:1.25rem;font-weight:750;letter-spacing:-.02em}
+  .hero-service-hub>p{margin:0 0 14px;color:#647889;font-size:.87rem}
+  .hero-service-link{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 12px;padding:14px 0;border-top:1px solid #e0e8ee;color:#102a3c;text-decoration:none}
+  .hero-service-link strong{font-size:.98rem}
+  .hero-service-link span{grid-column:1;color:#667b8b;font-size:.78rem}
+  .hero-service-link b{grid-column:2;grid-row:1 / span 2;color:#006bc9;font-size:1.1rem;font-weight:600}
+  .hero-service-link:hover strong,.hero-service-link:focus-visible strong{color:#006bc9}
+  #realisations>.mx-auto,#contact>.mx-auto,footer>.mx-auto{max-width:1200px}
   #realisations{display:flex;align-items:center;padding-block:5rem}
   #panier{min-height:100svh;display:flex;align-items:center}
   #pourquoi,#fonctionnement{min-height:100svh;display:flex;align-items:center}
@@ -289,22 +272,11 @@
   .service-card-link[data-theme="light"] .service-product-card h3,.service-card-link[data-theme="light"] .service-product-card p{color:#142f43}
   @media(max-width:700px){
     main>section{min-height:calc(100svh - 68px)}
-    #accueil{height:auto;min-height:calc(100svh - 68px);padding:10px 3vw}
-    .hero-stage{height:max(650px,calc(100svh - 88px));min-height:650px}
-    .hero-ink{inset:2% 2% auto;height:43%}
-    .hero-topline{top:5%;left:5%;right:5%}
-    .hero-topline-links a:not(:last-child){display:none}
-    .hero-word{left:3%;bottom:-.06em;font-size:clamp(54px,13.5vw,90px);letter-spacing:-.1em}
-    .hero-product{top:19%;right:-5%;width:88%;height:54%}
-    .hero-copy{top:53%;left:7%;width:86%}
-    #accueil .hero-copy h1{max-width:490px;font-size:clamp(2rem,9vw,3.35rem)}
-    .hero-copy p{max-width:420px}
-    .hero-proof{right:7%;bottom:4%;font-size:.68rem}
-    .hero-proof strong{font-size:.76rem}
-    #services{padding:4rem 1rem}
-    .domain-grid{grid-template-columns:1fr}
-    .domain-card{min-height:230px}
-    .domain-heading{display:block}
+    #accueil{height:auto;min-height:calc(100svh - 68px);padding:40px 20px}
+    .hero-stage{grid-template-columns:1fr;gap:32px}
+    #accueil .hero-copy h1{max-width:600px;font-size:clamp(2.5rem,10vw,4.2rem)}
+    .hero-service-hub{padding:20px}
+    .hero-service-link{padding:13px 0}
     #pourquoi,#fonctionnement{padding-block:5rem}
   }
   @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
@@ -684,13 +656,12 @@ function Loader({ loaded }) {
 
 /* ============================== Header ============================== */
 
-function Header({ cartCount }) {
+function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const links = [
     { id: "accueil", label: "Accueil" },
     { id: "services", label: "Services" },
     { id: "realisations", label: "Réalisations" },
-    { id: "panier", label: `Panier (${cartCount})` },
     { id: "contact", label: "Contact" },
   ];
 
@@ -953,24 +924,23 @@ function ConversionHero() {
   return (
     <section id="accueil" className="hero-landing">
       <div className="hero-stage">
-        <div className="hero-ink" aria-hidden="true">
-          <p className="hero-word">ORELLANATECH</p>
-        </div>
-        <div className="hero-topline">
-          <a className="hero-wordmark" href="#accueil" onClick={(e) => { e.preventDefault(); scrollToId("accueil"); }}>
-            <span className="hero-mark" aria-hidden="true">OT</span> OrellanaTech
-          </a>
-        </div>
-        <img className="hero-product" src="assets/service-repair-hd.png" alt="Ordinateur portable ouvert pour une réparation" fetchPriority="high" />
         <div className="hero-copy">
-          <p className="domain-eyebrow">Assistance informatique · sites web · Grenoble</p>
-          <h1>Une aide simple. Sans détour.</h1>
-          <p>Dépannage PC, sites web et outils numériques à Grenoble.</p>
+          <p className="domain-eyebrow">ORELLANATECH · GRENOBLE ET ALENTOURS</p>
+          <h1>Assistance informatique et création web, simplement.</h1>
+          <p>Dépannage PC & Mac, sites web et outils numériques. Une réponse directe et un devis avant intervention.</p>
           <div className="hero-actions">
             <a href="#contact" onClick={(e) => { e.preventDefault(); scrollToId("contact"); }}>Demander un devis gratuit</a>
+            <a className="hero-proof" href="tel:+33771598081">07 71 59 80 81</a>
           </div>
         </div>
-        <a className="hero-proof" href="tel:+33771598081"><strong>Besoin d’une réponse ?</strong>07 71 59 80 81</a>
+        <nav id="services" className="hero-service-hub" aria-label="Choisir un service">
+          <h2>De quoi avez-vous besoin ?</h2>
+          <p>Choisissez directement votre service.</p>
+          <a className="hero-service-link" href="domains/assistance-informatique.html"><strong>Assistance informatique</strong><span>PC, Mac, installation et dépannage</span><b aria-hidden="true">→</b></a>
+          <a className="hero-service-link" href="domains/web-presence.html"><strong>Web & présence</strong><span>Création de sites et présence en ligne</span><b aria-hidden="true">→</b></a>
+          <a className="hero-service-link" href="domains/outils-sur-mesure.html"><strong>Outils sur mesure</strong><span>Logiciels et automatisations utiles</span><b aria-hidden="true">→</b></a>
+          <a className="hero-service-link" href="domains/maison-connectee.html"><strong>Maison connectée</strong><span>Configuration simple de vos équipements</span><b aria-hidden="true">→</b></a>
+        </nav>
       </div>
     </section>
   );
@@ -1462,7 +1432,7 @@ function FaqSection() {
 
 /* ============================== Contact ============================== */
 
-function ContactSection({ cart, summary }) {
+function ContactSection() {
   const [formMessage, setFormMessage] = useState(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const requestedService = new URLSearchParams(window.location.search).get("service")?.trim() || "";
@@ -1517,20 +1487,6 @@ function ContactSection({ cart, summary }) {
           <p className="mt-4 text-lg text-ink/50">Une réponse directe, un devis avant intervention et aucun paiement en ligne.</p>
           {requestedService && <p className="mt-5 border-l-2 border-brand-cyan pl-3 font-semibold text-ink">Votre demande : {requestedService}</p>}
 
-          <div className="mt-8 flex items-center gap-4 rounded-2xl bg-surface px-5 py-4">
-            <CartBasket count={cart.length} size={68} />
-            <div className="min-w-0">
-              <p className="font-medium text-ink">
-                {cart.length === 0 ? "Demande simple" : `${cart.length} prestation${cart.length > 1 ? "s" : ""} jointe${cart.length > 1 ? "s" : ""}`}
-              </p>
-              <p className="mt-0.5 text-sm text-ink/45">
-                {cart.length === 0
-                  ? <a href="#services" onClick={(e) => { e.preventDefault(); scrollToId("services"); }} className="font-medium text-brand-cyan">Découvrir les services</a>
-                  : "Le récapitulatif part avec votre message."}
-              </p>
-            </div>
-          </div>
-
           <div className="mt-8 grid gap-3">
             <ContactAction value="07 71 59 80 81" label="Téléphone" href="tel:+33771598081" actionLabel="Appeler maintenant" />
             <ContactAction value="orellanatech37@gmail.com" label="Email" href="mailto:orellanatech37@gmail.com" actionLabel="Écrire un email" />
@@ -1552,7 +1508,6 @@ function ContactSection({ cart, summary }) {
             <label className={labelClass}>Votre besoin <span className="text-ink/30">(facultatif)</span>
               <textarea name="message" rows="3" placeholder="Quelques mots pour préparer ma réponse…" className={inputClass}></textarea>
             </label>
-            <input type="hidden" name="recapitulatif_panier" value={summary} readOnly />
             <button type="submit" disabled={isSubmitting} className="mt-1 rounded border-0 bg-brand-cyan py-4 text-base font-semibold text-white disabled:cursor-wait disabled:opacity-60">
               {isSubmitting ? "Envoi en cours…" : "Envoyer ma demande"}
             </button>
@@ -1657,17 +1612,13 @@ function CartSection({ cartApi }) {
 }
 
 function App() {
-  const cartApi = useCart();
-
   return (
     <>
-      <Header cartCount={cartApi.cart.length} />
+      <Header />
       <main>
         <ConversionHero />
-        <ServicesSection cartApi={cartApi} />
         <PortfolioSection />
-        <CartSection cartApi={cartApi} />
-        <ContactSection cart={cartApi.cart} summary={cartApi.summary} />
+        <ContactSection />
       </main>
       <Footer />
     </>

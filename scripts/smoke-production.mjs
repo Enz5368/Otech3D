@@ -13,10 +13,11 @@ const checks = [
   ["imports ESM externes absents", !html.includes("https://esm.sh/")],
   ["styles Tailwind locales", html.includes('href="tailwind.css"') && !html.includes("cdn.tailwindcss.com")],
   ["marque complète visible", html.includes("ORELLANATECH")],
+  ["quatre accès directs aux domaines", html.includes("hero-service-hub") && html.includes("domains/maison-connectee.html")],
   ["appel direct disponible", html.includes("tel:+33771598081")],
   ["email direct disponible", html.includes("mailto:orellanatech37@gmail.com")],
   ["devis service prérempli", serviceDetailScript.includes("index.html?service=")],
-  ["navigation service simplifiée", !serviceDetailScript.includes("service-viewer-shell")],
+  ["détails de service ouverts sans accordéon", !serviceDetailScript.includes("service-viewer-shell") && !serviceDetailScript.includes("service-extra-details")],
 ];
 
 for (const [label, passed] of checks) {

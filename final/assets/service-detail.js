@@ -32,26 +32,23 @@ if (page && heroGrid && intro && title) {
   heroGrid.append(visual);
 
   const contentGrid = document.querySelector(".service-detail-section .service-content-grid");
-  const contentSection = contentGrid?.closest(".service-detail-section");
-  if (contentGrid && contentSection) {
+  const summaryCard = heroGrid.querySelector(".service-summary-card");
+  if (contentGrid) {
     const cards = [...contentGrid.querySelectorAll(":scope > .service-content-card")];
     const examples = cards.find((card) => card.querySelector("h2")?.textContent.includes("Exemples"));
-    const caveats = cards.find((card) => card.querySelector("h2")?.textContent.includes("prévoir"));
-    if (examples || caveats) {
-      const details = document.createElement("details");
-      details.className = "service-extra-details";
-      const summary = document.createElement("summary");
-      summary.textContent = "Voir des exemples et les détails à prévoir";
-      const extra = document.createElement("div");
-      extra.className = "service-extra-grid";
-      details.append(summary, extra);
-      for (const card of [examples, caveats]) {
-        if (card) extra.append(card);
-      }
-      contentSection.append(details);
+    const caveats = cards.find((card) => card.querySelector("h2")?.textContent.toLowerCase().includes("prévoir"));
+    if (examples) examples.remove();
+    const note = caveats?.querySelector("p")?.textContent.trim();
+    if (caveats) caveats.remove();
+    if (note && summaryCard) {
+      const scopeNote = document.createElement("p");
+      scopeNote.className = "service-scope-note";
+      scopeNote.textContent = note;
+      const primaryLink = summaryCard.querySelector(".btn");
+      if (primaryLink) summaryCard.insertBefore(scopeNote, primaryLink);
+      else summaryCard.append(scopeNote);
     }
   }
-
   const domainLink = document.createElement("a");
   domainLink.href = page.domainHref;
   domainLink.textContent = page.domain;
