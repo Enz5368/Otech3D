@@ -240,22 +240,31 @@
   /* Direct, low-friction homepage hub. */
   html{scroll-behavior:auto}
   main>section{min-height:calc(100svh - 76px);scroll-margin-top:76px}
-  #accueil{height:calc(100svh - 76px);min-height:600px;display:grid;place-items:center;padding:clamp(24px,5vw,72px);background:#e8f0f6;overflow:visible}
-  .hero-stage{width:min(1200px,100%);display:grid;grid-template-columns:minmax(0,1fr) minmax(340px,.9fr);align-items:center;gap:clamp(32px,6vw,90px)}
+  #accueil{min-height:calc(100svh - 76px);height:auto;display:flex;flex-direction:column;justify-content:center;gap:clamp(34px,5vh,56px);padding:clamp(36px,5vw,72px);background:#e8f0f6;overflow:visible}
+  .hero-stage{width:min(1200px,100%);display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,.76fr);align-items:center;gap:clamp(36px,6vw,88px)}
   .hero-copy{position:static;width:auto;color:#102a3c}
-  .hero-copy .domain-eyebrow{margin:0 0 16px;color:#075b9e;font-size:.76rem;font-weight:750;letter-spacing:.08em;text-transform:uppercase}
-  #accueil .hero-copy h1{max-width:620px;margin:0;font-family:Inter,Arial,sans-serif;font-size:clamp(2.7rem,5.5vw,5rem);font-weight:750;letter-spacing:-.055em;line-height:1.02}
-  .hero-copy p{max-width:500px;margin:18px 0 0;color:#43596a;font-size:1.08rem;line-height:1.6}
-  .hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:24px}
+  .hero-copy .domain-eyebrow{margin:0 0 18px;color:#075b9e;font-size:.85rem;font-weight:650;letter-spacing:.01em}
+  #accueil .hero-copy h1{max-width:650px;margin:0;font-family:Inter,Arial,sans-serif;font-size:clamp(2.8rem,5vw,4.7rem);font-weight:680;letter-spacing:-.055em;line-height:1.01}
+  .hero-copy p{max-width:500px;margin:20px 0 0;color:#43596a;font-size:1.05rem;line-height:1.6}
+  .hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:18px;margin-top:27px}
   .hero-actions a{display:inline-flex;min-height:48px;align-items:center;justify-content:center;padding:0 18px;border:1px solid #0071e3;background:#0071e3;color:#fff;font-size:.9rem;font-weight:700;text-decoration:none}
-  .hero-proof{position:static;display:inline-flex;align-items:center;min-height:44px;color:#075b9e;font-size:.9rem;font-weight:700;text-decoration:underline;text-underline-offset:3px}
-  .hero-service-hub{scroll-margin-top:90px;padding:24px 26px;border:1px solid #d5e0e8;background:#fff;color:#102a3c}
-  .hero-service-hub h2{margin:0 0 8px;font-size:1.25rem;font-weight:750;letter-spacing:-.02em}
-  .hero-service-hub>p{margin:0 0 14px;color:#647889;font-size:.87rem}
-  .hero-service-link{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 12px;padding:14px 0;border-top:1px solid #e0e8ee;color:#102a3c;text-decoration:none}
-  .hero-service-link strong{font-size:.98rem}
-  .hero-service-link span{grid-column:1;color:#667b8b;font-size:.78rem}
-  .hero-service-link b{grid-column:2;grid-row:1 / span 2;color:#006bc9;font-size:1.1rem;font-weight:600}
+  .hero-actions .hero-proof{min-height:44px;padding:0;border:0;background:transparent;color:#075b9e;font-size:.95rem;text-decoration:none}
+  .hero-case-study{position:relative;display:block;min-height:400px;aspect-ratio:4/5;overflow:hidden;background:#d9e2e8;color:#fff;text-decoration:none}
+  .hero-case-study img{display:block;width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:center 55%}
+  .hero-case-study::after{position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(8,24,36,.86));content:""}
+  .hero-case-caption{position:absolute;z-index:1;right:24px;bottom:22px;left:24px;display:flex;align-items:end;justify-content:space-between;gap:12px;color:#fff}
+  .hero-case-caption strong{display:block;font-size:1.08rem;font-weight:650}
+  .hero-case-caption span{display:block;margin-top:4px;color:#e5edf3;font-size:.86rem}
+  .hero-case-caption b{font-size:1.25rem;font-weight:500}
+  .hero-service-hub{width:min(1200px,100%);color:#102a3c}
+  .hero-service-hub h2{margin:0 0 12px;font-size:.9rem;font-weight:650;letter-spacing:.01em}
+  .hero-service-links{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #bdcbd5;border-bottom:1px solid #bdcbd5}
+  .hero-service-link{display:grid;grid-template-columns:1fr auto;align-content:center;gap:5px 12px;min-height:74px;padding:12px 16px;border-right:1px solid #bdcbd5;color:#102a3c;text-decoration:none}
+  .hero-service-link:first-child{padding-left:0}
+  .hero-service-link:last-child{border-right:0}
+  .hero-service-link strong{color:#102a3c;font-size:.94rem;font-weight:650}
+  .hero-service-link span{grid-column:1;color:#586d7d;font-size:.78rem}
+  .hero-service-link b{grid-column:2;grid-row:1 / span 2;align-self:center;color:#006bc9;font-size:1.1rem;font-weight:500}
   .hero-service-link:hover strong,.hero-service-link:focus-visible strong{color:#006bc9}
   #realisations>.mx-auto,#contact>.mx-auto,footer>.mx-auto{max-width:1200px}
   #realisations{display:flex;align-items:center;padding-block:5rem}
@@ -272,11 +281,16 @@
   .service-card-link[data-theme="light"] .service-product-card h3,.service-card-link[data-theme="light"] .service-product-card p{color:#142f43}
   @media(max-width:700px){
     main>section{min-height:calc(100svh - 68px)}
-    #accueil{height:auto;min-height:calc(100svh - 68px);padding:40px 20px}
-    .hero-stage{grid-template-columns:1fr;gap:32px}
-    #accueil .hero-copy h1{max-width:600px;font-size:clamp(2.5rem,10vw,4.2rem)}
-    .hero-service-hub{padding:20px}
-    .hero-service-link{padding:13px 0}
+    #accueil{min-height:calc(100svh - 68px);padding:40px 20px}
+    .hero-stage{grid-template-columns:1fr;gap:28px}
+    #accueil .hero-copy h1{max-width:600px;font-size:clamp(2.6rem,10vw,4rem)}
+    .hero-case-study{min-height:0;aspect-ratio:1.45}
+    .hero-case-study img{object-position:center 57%}
+    .hero-service-links{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .hero-service-link{min-height:68px;padding:11px 12px;border-bottom:1px solid #bdcbd5}
+    .hero-service-link:first-child{padding-left:12px}
+    .hero-service-link:nth-child(2){border-right:0}
+    .hero-service-link:nth-child(n+3){border-bottom:0}
     #pourquoi,#fonctionnement{padding-block:5rem}
   }
   @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
@@ -675,7 +689,7 @@ function Header() {
       <nav className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-4 py-4">
         <a href="#accueil" onClick={(e) => { e.preventDefault(); go("accueil"); }} className="flex items-center gap-2 font-extrabold text-brand-amber">
           <img src="assets/logo-sts.png" alt="OrellanaTech" className="h-9 w-auto" />
-          <span>OrellanaTech</span>
+          <span>ORELLANATECH</span>
         </a>
 
         <button type="button" aria-label={menuOpen ? "Fermer le menu" : "Ouvrir le menu"} aria-expanded={menuOpen} aria-controls="main-navigation" onClick={() => setMenuOpen((v) => !v)}
@@ -925,23 +939,28 @@ function ConversionHero() {
     <section id="accueil" className="hero-landing">
       <div className="hero-stage">
         <div className="hero-copy">
-          <p className="domain-eyebrow">ORELLANATECH · GRENOBLE ET ALENTOURS</p>
-          <h1>Assistance informatique et création web, simplement.</h1>
-          <p>Dépannage PC & Mac, sites web et outils numériques. Une réponse directe et un devis avant intervention.</p>
+          <p className="domain-eyebrow">OrellanaTech, à Grenoble</p>
+          <h1>Votre savoir-faire mérite d’être vu.</h1>
+          <p>Création de sites web, outils numériques et assistance informatique.</p>
           <div className="hero-actions">
-            <a href="#contact" onClick={(e) => { e.preventDefault(); scrollToId("contact"); }}>Demander un devis gratuit</a>
+            <a href="#contact" onClick={(e) => { e.preventDefault(); scrollToId("contact"); }}>Parler de mon projet</a>
             <a className="hero-proof" href="tel:+33771598081">07 71 59 80 81</a>
           </div>
         </div>
-        <nav id="services" className="hero-service-hub" aria-label="Choisir un service">
-          <h2>De quoi avez-vous besoin ?</h2>
-          <p>Choisissez directement votre service.</p>
-          <a className="hero-service-link" href="domains/assistance-informatique.html"><strong>Assistance informatique</strong><span>PC, Mac, installation et dépannage</span><b aria-hidden="true">→</b></a>
-          <a className="hero-service-link" href="domains/web-presence.html"><strong>Web & présence</strong><span>Création de sites et présence en ligne</span><b aria-hidden="true">→</b></a>
-          <a className="hero-service-link" href="domains/outils-sur-mesure.html"><strong>Outils sur mesure</strong><span>Logiciels et automatisations utiles</span><b aria-hidden="true">→</b></a>
-          <a className="hero-service-link" href="domains/maison-connectee.html"><strong>Maison connectée</strong><span>Configuration simple de vos équipements</span><b aria-hidden="true">→</b></a>
-        </nav>
+        <a className="hero-case-study" href="https://matheo-hemidy.orellanatech.fr/" aria-label="Voir le site de Mathéo Hemidy, chef à domicile, réalisé par OrellanaTech">
+          <img src="assets/matheo-hemidy-chef.jpg" alt="Assiette créée par Mathéo Hemidy, chef à domicile" />
+          <span className="hero-case-caption"><span><strong>Mathéo Hemidy</strong><span>Chef à domicile · site réalisé par OrellanaTech</span></span><b aria-hidden="true">↗</b></span>
+        </a>
       </div>
+      <nav id="services" className="hero-service-hub" aria-label="Choisir un service">
+        <h2>Services</h2>
+        <div className="hero-service-links">
+          <a className="hero-service-link" href="domains/web-presence.html"><strong>Web & présence</strong><span>Sites web et visibilité</span><b aria-hidden="true">→</b></a>
+          <a className="hero-service-link" href="domains/assistance-informatique.html"><strong>Assistance informatique</strong><span>Réparation et installation</span><b aria-hidden="true">→</b></a>
+          <a className="hero-service-link" href="domains/outils-sur-mesure.html"><strong>Outils sur mesure</strong><span>Logiciels et automatisations</span><b aria-hidden="true">→</b></a>
+          <a className="hero-service-link" href="domains/maison-connectee.html"><strong>Maison connectée</strong><span>Installation et configuration</span><b aria-hidden="true">→</b></a>
+        </div>
+      </nav>
     </section>
   );
 }
