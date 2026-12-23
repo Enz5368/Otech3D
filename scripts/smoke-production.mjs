@@ -19,7 +19,7 @@ const checks = [
   ["trois offres directes", offerCardCount === 3 && html.includes("domains/web-presence.html") && html.includes("domains/assistance-informatique.html") && html.includes("domains/maison-connectee.html") && !html.includes("hero-service-hub")],
   ["visuel studio présent", html.includes("assets/intro-studio-cold.png")],
   ["transition zoom entre les pages", html.includes("@view-transition") && domainCss.includes(".hero.offer-web{view-transition-name:offer-web}") && domainCss.includes(".hero.offer-pc{view-transition-name:offer-pc}") && domainCss.includes(".hero.offer-nas{view-transition-name:offer-nas}")],
-  ["ancienne URL redirigée", deployConfig.includes("location = /domains/outils-sur-mesure.html") && deployConfig.includes("return 301 /domains/web-presence.html")],
+  ["ancienne URL redirigée en HTTPS", deployConfig.includes("location = /domains/outils-sur-mesure.html") && deployConfig.includes("return 301 https://orellanatech.fr/domains/web-presence.html")],
   ["appel direct disponible", html.includes("tel:+33771598081")],
   ["email direct disponible", html.includes("mailto:orellanatech37@gmail.com")],
   ["devis service prérempli", serviceDetailScript.includes("index.html?service=")],
