@@ -25,6 +25,8 @@ const requiredFiles = [
   "tailwind.css",
   "assets/logo-sts.png",
   "assets/cart-basket-ai.png",
+  "assets/camille-mathieu-portfolio.jpg",
+  "assets/matheo-hemidy-chef.jpg",
   "services/reparation-optimisation-pc-mac.html",
   "domains/domain.css",
   "domains/assistance-informatique.html",

@@ -493,6 +493,18 @@ const REALISATIONS = [
     text: "Une présentation sobre de l'activité, des informations utiles et des moyens de contact.",
     href: "https://avocat-meite-bintou.vercel.app/",
     image: "assets/service-lawyer-hd.png"
+  },
+  {
+    title: "Portfolio — Camille Mathieu",
+    text: "Portfolio d’illustration : personnages, poses, expressions et décors.",
+    href: "https://camillemathieu-portfolio.orellanatech.fr/",
+    image: "assets/camille-mathieu-portfolio.jpg"
+  },
+  {
+    title: "Chef à domicile — Mathéo Hemidy",
+    text: "Cuisine de saison, repas privés et ateliers autour de Grenoble et Annecy.",
+    href: "https://matheo-hemidy.orellanatech.fr/",
+    image: "assets/matheo-hemidy-chef.jpg"
   }
 ];
 
@@ -1087,8 +1099,8 @@ function PortfolioSection() {
         <div className="mt-8 grid gap-5 md:grid-cols-3">
           {REALISATIONS.map((project, index) => (
             <Reveal key={project.title} delay={index * 0.08}>
-              <a href={project.href} target="_blank" rel="noopener noreferrer" className="group block overflow-hidden rounded-2xl border border-black/10 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
-                <img src={project.image} alt="" loading="lazy" className="h-52 w-full object-cover transition duration-500 group-hover:scale-[1.03]" />
+              <a href={project.href} target="_blank" rel="noopener noreferrer" className="group block overflow-hidden rounded-2xl border border-black/10 bg-white shadow-none">
+                <img src={project.image} alt="" loading="lazy" className="h-52 w-full object-cover" />
                 <div className="p-6">
                   <h3 className="text-lg font-bold text-ink">{project.title}</h3>
                   <p className="mt-2 text-ink/65">{project.text}</p>

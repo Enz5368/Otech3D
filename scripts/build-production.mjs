@@ -9,6 +9,7 @@ const sourceRoot = join(projectRoot, "final");
 const outputRoot = join(projectRoot, "deploy-dist");
 
 const assets = [
+  "camille-mathieu-portfolio.jpg",
   "icon-business-card.svg",
   "icon-nas.svg",
   "icon-pc-build.svg",
@@ -23,6 +24,7 @@ const assets = [
   "logo-avocat-meite.svg",
   "logo-maxsono.svg",
   "logo-sts.png",
+  "matheo-hemidy-chef.jpg",
   "service-business-card-hd.png",
   "service-detail.js",
   "service-education-hd.png",
