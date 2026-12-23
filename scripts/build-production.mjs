@@ -134,8 +134,10 @@ const minifiedCss = await transform(serviceCss, {
 await writeFile(join(outputRoot, "style.css"), minifiedCss.code, "utf8");
 
 await copy("services");
+await copy("domains");
 await cp(join(projectRoot, "public", "robots.txt"), join(outputRoot, "robots.txt"));
 await cp(join(projectRoot, "public", "sitemap.xml"), join(outputRoot, "sitemap.xml"));
+await cp(join(projectRoot, "public", "sitemaps"), join(outputRoot, "sitemaps"), { recursive: true });
 
 for (const asset of assets) {
   if (asset === "service-detail.js") {

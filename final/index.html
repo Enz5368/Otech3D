@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>OrellanaTech — Services Informatiques & Sites Web · Grenoble</title>
 <meta name="description" content="OrellanaTech : réparation PC/Mac, montage PC, NAS, domotique, sites web, logiciels sur mesure et cartes de visite autour de Grenoble. Devis gratuit en ligne.">
+<meta name="view-transition" content="same-origin">
 <link rel="canonical" href="https://orellanatech.fr/">
 <meta property="og:url" content="https://orellanatech.fr/">
 <meta property="og:site_name" content="OrellanaTech">
@@ -17,7 +18,7 @@
   "name": "OrellanaTech",
   "url": "https://orellanatech.fr/",
   "email": "orellanatech37@gmail.com",
-  "telephone": "+33759727856",
+  "telephone": "+33771598081",
   "areaServed": { "@type": "City", "name": "Grenoble" },
   "description": "Assistance informatique, installations, création de sites web et solutions numériques sur mesure à Grenoble."
 }
@@ -239,15 +240,28 @@
   :focus-visible { outline:2px solid #0071e3; outline-offset:3px; }
   /* Full-screen editorial rhythm inspired by the reference, with OrellanaTech colors. */
   html{scroll-behavior:auto}
-  main>section{min-height:100svh;scroll-margin-top:0}
-  #accueil{height:100svh;min-height:620px;display:flex;align-items:center;padding-top:5rem}
+  @view-transition{navigation:auto}
+  ::view-transition-old(domain-01),::view-transition-new(domain-01),::view-transition-old(domain-02),::view-transition-new(domain-02),::view-transition-old(domain-03),::view-transition-new(domain-03),::view-transition-old(domain-04),::view-transition-new(domain-04){animation-duration:.28s}
+  main>section{min-height:calc(100svh - 76px);scroll-margin-top:76px}
+  #accueil{height:calc(100svh - 76px);min-height:544px;display:flex;align-items:center;padding-top:0}
   #accueil>.relative.mx-auto{width:min(100% - 10vw,1400px);border:0;padding:0}
   #accueil h1{max-width:950px;font-size:clamp(64px,9vw,132px);line-height:.98}
-  #services{display:flex;align-items:center;padding-block:5rem}
-  #services>.relative.mx-auto{width:min(100% - 10vw,1400px)}
-  #services .service-showcase{min-width:0}
-  #services .service-tabs{margin-top:2rem;margin-bottom:2rem}
-  #services .service-product-card{min-height:clamp(340px,52vh,520px)}
+  #services{display:grid;align-items:center;padding:clamp(3rem,7vh,6rem) 5vw;background:#0b2233;color:#fff}
+  .domain-hub-inner{width:min(100%,1400px);margin:auto}
+  .domain-heading{display:flex;align-items:end;justify-content:space-between;gap:2rem;margin-bottom:2rem}
+  .domain-eyebrow{margin:0 0 .6rem;color:#8dc5ff;font-size:.75rem;font-weight:700;letter-spacing:.14em}
+  .domain-heading h2{margin:0;font-size:clamp(2.6rem,6vw,5.5rem);line-height:.95}
+  .domain-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+  .domain-card{position:relative;display:flex;min-height:clamp(220px,32vh,340px);overflow:hidden;align-items:end;padding:clamp(1.25rem,3vw,2.4rem);color:#fff;text-decoration:none;background:#102a3c;border:1px solid #47647a;isolation:isolate}
+  .domain-card::before{position:absolute;inset:0;z-index:-2;content:"";background-image:linear-gradient(0deg,rgba(5,16,24,.96),rgba(5,16,24,.2) 85%),var(--domain-image);background-position:center;background-size:cover;transition:none}
+  .domain-card::after{position:absolute;inset:0;z-index:-1;content:"";border:1px solid transparent;pointer-events:none}
+  .domain-card:hover::after,.domain-card:focus-visible::after{border-color:#80bfff}
+  .domain-card-number{position:absolute;top:1.25rem;left:1.4rem;color:#b9d9f4;font-size:.8rem;font-weight:700;letter-spacing:.12em}
+  .domain-card-copy{max-width:38rem}
+  .domain-card h3{margin:0;font-family:Georgia,serif;font-size:clamp(1.7rem,3vw,3rem);font-weight:400;line-height:1.03}
+  .domain-card p{max-width:34rem;margin:.75rem 0;color:#d4e4f2}
+  .domain-card-link{display:inline-flex;gap:.45rem;align-items:center;margin-top:.4rem;color:#8dc5ff;font-weight:700}
+  .domain-phone{display:block;width:max-content;max-width:100%;margin:1.5rem auto 0;color:#c5d9ea;text-align:center}
   #realisations{display:flex;align-items:center;padding-block:5rem}
   #panier{min-height:100svh;display:flex;align-items:center}
   #pourquoi,#fonctionnement{min-height:100svh;display:flex;align-items:center}
@@ -261,14 +275,16 @@
   .service-card-link[data-theme="light"] .service-product-card{background:#e8f1f8;color:#142f43}
   .service-card-link[data-theme="light"] .service-product-card h3,.service-card-link[data-theme="light"] .service-product-card p{color:#142f43}
   @media(max-width:700px){
-    main>section{min-height:100svh}
-    #accueil{min-height:100svh;padding-block:6rem 3rem}
+    main>section{min-height:calc(100svh - 68px)}
+    #accueil{height:calc(100svh - 68px);min-height:520px;padding-block:2rem}
     #accueil h1{font-size:clamp(46px,12vw,72px)}
-    #services{padding-block:5rem}
-    #services .service-product-card{min-height:0}
+    #services{padding:4rem 1rem}
+    .domain-grid{grid-template-columns:1fr}
+    .domain-card{min-height:230px}
+    .domain-heading{display:block}
     #pourquoi,#fonctionnement{padding-block:5rem}
   }
-  @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+  @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}::view-transition-old(domain-hero),::view-transition-new(domain-hero){animation:none}}
 </style>
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
@@ -308,11 +324,6 @@
 <script type="text/babel" data-type="module" data-presets="react">
 import React, { useEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
-import Lenis from "lenis";
-import {
-  motion, useScroll, useSpring, useTransform,
-  useReducedMotion, useMotionValue, useAnimation,
-} from "framer-motion";
 
 /* ============================== Data ============================== */
 
@@ -540,21 +551,7 @@ function scrollToId(id) {
   if (!target) return;
   const headerHeight = document.querySelector("header")?.getBoundingClientRect().height || 0;
   const top = window.scrollY + target.getBoundingClientRect().top - headerHeight;
-  if (window.__lenis) window.__lenis.scrollTo(top);
-  else window.scrollTo({ top, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-}
-
-function useLenis() {
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const lenis = new Lenis({ lerp: 0.11, smoothWheel: true, wheelMultiplier: 1 });
-    window.__lenis = lenis;
-    if (window.ScrollTrigger) lenis.on("scroll", window.ScrollTrigger.update);
-    let raf;
-    function loop(time) { lenis.raf(time); raf = requestAnimationFrame(loop); }
-    raf = requestAnimationFrame(loop);
-    return () => { cancelAnimationFrame(raf); lenis.destroy(); window.__lenis = null; };
-  }, []);
+  window.scrollTo({ top, behavior: "auto" });
 }
 
 function useCart() {
@@ -586,61 +583,12 @@ function useCart() {
 
 /* ============================== Shared UI ============================== */
 
-function Reveal({ children, className = "", delay = 0, y = 48 }) {
-  const reduce = useReducedMotion();
-  return (
-    <motion.div
-      className={className}
-      initial={reduce ? false : { opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.25 }}
-      transition={{ duration: 0.75, delay, ease: [0.22, 1, 0.36, 1] }}
-    >
-      {children}
-    </motion.div>
-  );
-}
-
-function ParallaxGlow({ className }) {
-  const ref = useRef(null);
-  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
-  const y = useTransform(scrollYProgress, [0, 1], [-60, 60]);
-  return <motion.div ref={ref} aria-hidden="true" style={{ y }} className={`pointer-events-none absolute rounded-full blur-3xl ${className}`} />;
+function Reveal({ children, className = "" }) {
+  return <div className={className}>{children}</div>;
 }
 
 function TiltCard({ children, className = "" }) {
-  const reduce = useReducedMotion();
-  const ref = useRef(null);
-  const rx = useMotionValue(0);
-  const ry = useMotionValue(0);
-  const [canTilt] = useState(() => typeof window !== "undefined" && window.matchMedia("(hover: hover) and (pointer: fine)").matches);
-
-  if (reduce) return <div className={className}>{children}</div>;
-
-  function handleMove(e) {
-    if (!canTilt || !ref.current) return;
-    const rect = ref.current.getBoundingClientRect();
-    const px = (e.clientX - rect.left) / rect.width - 0.5;
-    const py = (e.clientY - rect.top) / rect.height - 0.5;
-    ry.set(px * 14);
-    rx.set(py * -14);
-  }
-  function handleLeave() { rx.set(0); ry.set(0); }
-
-  return (
-    <motion.div
-      ref={ref}
-      onMouseMove={handleMove}
-      onMouseLeave={handleLeave}
-      style={{ rotateX: rx, rotateY: ry, transformPerspective: 900 }}
-      whileHover={{ scale: 1.035, y: -10 }}
-      whileTap={{ scale: 0.98 }}
-      transition={{ type: "spring", stiffness: 260, damping: 20 }}
-      className={className}
-    >
-      {children}
-    </motion.div>
-  );
+  return <div className={className}>{children}</div>;
 }
 
 function ContactAction({ value, label, href, actionLabel }) {
@@ -676,24 +624,13 @@ function ContactAction({ value, label, href, actionLabel }) {
 /* ============================== CartBasket ============================== */
 
 function CartBasket({ count, size = 84, className = "" }) {
-  const reduce = useReducedMotion();
-  const controls = useAnimation();
-  const prevCount = useRef(count);
-
-  useEffect(() => {
-    if (count !== prevCount.current) {
-      if (!reduce) controls.start({ scale: [1, 1.12, 0.96, 1], transition: { duration: 0.5, ease: "easeOut" } });
-      prevCount.current = count;
-    }
-  }, [count, reduce]);
-
   return (
-    <motion.div className={`cart-icon ${className}`} animate={controls}
+    <div className={`cart-icon ${className}`}
       style={{ width:size, height:size }} role="img"
       aria-label={`${count} prestation${count > 1 ? "s" : ""} dans la demande`}>
       <img className="cart-icon-image" src="assets/cart-basket-ai.png" alt="" aria-hidden="true" />
       <span className="cart-count">{count}</span>
-    </motion.div>
+    </div>
   );
 }
 
@@ -1041,51 +978,34 @@ function ServiceCard({ s, spriteIndex, onAdd }) {
   );
 }
 
-function ServicesSection({ cartApi }) {
-  const [sector, setSector] = useState("informatique");
-  const [added, setAdded] = useState("");
-  function addService(service, index) {
-    const startingPrices = [30, 100, 80, 120, 40, 290, 25, null, null, null, 300, 80];
-    cartApi.addItem({ category: service.title, details: "À préciser lors de l'échange", budget: "Non précisé", price: startingPrices[index], priceLabel: service.price, billing: "one-time" });
-    setAdded(`${service.title} ajouté à votre panier.`);
-  }
-  const tabs = [
-    { id: "informatique", label: "Assistance informatique" },
-    { id: "web", label: "Web & présence" },
-    { id: "outils", label: "Outils sur mesure" },
-    { id: "connecte", label: "Maison connectée" },
-    { id: "all", label: "Tout voir" },
-  ];
-  const filtered = SERVICES.filter((s) => (s.example ? sector === "web" : sector === "all" || s.sector === sector));
+const DOMAINS = [
+  { title: "Assistance informatique", number: "01", href: "domains/assistance-informatique.html", image: "assets/service-repair-hd.png", description: "Dépannage, réparation et installation PC & Mac à Grenoble." },
+  { title: "Web & présence", number: "02", href: "domains/web-presence.html", image: "assets/service-web-hd.png", description: "Création de sites web et présence en ligne pour votre activité." },
+  { title: "Outils sur mesure", number: "03", href: "domains/outils-sur-mesure.html", image: "assets/service-software-hd.png", description: "Des logiciels et outils numériques adaptés à votre façon de travailler." },
+  { title: "Maison connectée", number: "04", href: "domains/maison-connectee.html", image: "assets/service-smart-home-hd.png", description: "Des équipements connectés simples à installer et à utiliser." },
+];
 
+function ServicesSection() {
   return (
-    <section id="services" className="relative min-h-screen overflow-hidden py-10 sm:py-12 lg:py-14">
-      <ParallaxGlow className="left-[-10%] top-10 h-72 w-72 bg-brand-cyan/10" />
-      <ParallaxGlow className="right-[-10%] bottom-0 h-80 w-80 bg-brand-amber/10" />
-      <div className="relative mx-auto max-w-6xl px-4">
-        <Reveal className="mb-4 max-w-xl">
-          <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">Services</h2>
-          <p className="services-intro mt-3">Choisissez une prestation et ajoutez-la au panier.</p>
-        </Reveal>
-        <div role="status" aria-live="polite" className="mb-4 text-sm text-white">{added && <>{added} <a href="#panier" onClick={(e) => { e.preventDefault(); scrollToId("panier"); }} className="font-bold text-[#8dc5ff] underline">Voir le panier ({cartApi.cart.length})</a></>}</div>
-        <Reveal delay={0.05} className="service-tabs mb-4 flex flex-wrap gap-2">
-          {tabs.map((t) => (
-            <button key={t.id} type="button" onClick={() => setSector(t.id)}
-              className={`service-filter rounded-full border px-4 py-2 text-sm font-bold transition-colors ${sector === t.id ? "is-active" : ""}`}>
-              {t.label}
-            </button>
-          ))}
-        </Reveal>
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((s, i) => (
-            <Reveal key={s.title} delay={Math.min(i * 0.05, 0.3)} className="service-showcase">
-              <ServiceCard s={s} spriteIndex={SERVICES.indexOf(s)} onAdd={addService} />
-            </Reveal>
+    <section id="services" className="domain-hub-section">
+      <div className="domain-hub-inner">
+        <div className="domain-heading">
+          <p className="domain-eyebrow">ORELLANATECH · GRENOBLE</p>
+          <h2>Choisissez votre projet.</h2>
+        </div>
+        <div className="domain-grid">
+          {DOMAINS.map((domain) => (
+            <a className="domain-card" href={domain.href} key={domain.number} style={{ "--domain-image": `url("${domain.image}")`, viewTransitionName: `domain-${domain.number}` }}>
+              <span className="domain-card-number">{domain.number}</span>
+              <div className="domain-card-copy">
+                <h3>{domain.title}</h3>
+                <p>{domain.description}</p>
+                <span className="domain-card-link">Découvrir <span aria-hidden="true">↗</span></span>
+              </div>
+            </a>
           ))}
         </div>
-        <Reveal delay={0.1} className="service-area-band mt-6 border-l-2 px-4 py-3 font-bold">
-          Services physiques disponibles sur Grenoble. En dehors de Grenoble, un supplément kilométrique peut être appliqué selon la distance.
-        </Reveal>
+        <a className="domain-phone" href="tel:+33771598081">Un besoin précis ? Appelez le 07 71 59 80 81</a>
       </div>
     </section>
   );
@@ -1562,7 +1482,7 @@ function ContactSection({ cart, summary }) {
           </div>
 
           <div className="mt-8 grid gap-3">
-            <ContactAction value="07 59 72 78 56" label="Téléphone" href="tel:+33759727856" actionLabel="Appeler maintenant" />
+            <ContactAction value="07 71 59 80 81" label="Téléphone" href="tel:+33771598081" actionLabel="Appeler maintenant" />
             <ContactAction value="orellanatech37@gmail.com" label="Email" href="mailto:orellanatech37@gmail.com" actionLabel="Écrire un email" />
           </div>
         </Reveal>
@@ -1611,7 +1531,7 @@ function Footer() {
           <p className="mt-1">Services informatiques, sites web, logiciels sur mesure, setup, NAS et maison connectée.</p>
         </div>
         <div className="flex flex-wrap gap-4">
-          <a href="tel:+33759727856" className="font-bold text-brand-cyan hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-cyan">07 59 72 78 56</a>
+          <a href="tel:+33771598081" className="font-bold text-brand-cyan hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-cyan">07 71 59 80 81</a>
           <a href="mailto:orellanatech37@gmail.com" className="font-bold text-brand-cyan hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-cyan">orellanatech37@gmail.com</a>
         </div>
       </div>
@@ -1620,7 +1540,7 @@ function Footer() {
           <summary className="cursor-pointer px-4 py-3 font-bold text-ink">Mentions légales</summary>
           <p className="px-4 pb-4 text-sm">
             OrellanaTech<br />Enzo Orellana<br />Entrepreneur individuel / micro-entreprise<br />SIREN : 105848204<br />
-            Email : orellanatech37@gmail.com<br />Téléphone : 07 59 72 78 56<br />Zone d'intervention : Grenoble et alentours<br />
+            Email : orellanatech37@gmail.com<br />Téléphone : 07 71 59 80 81<br />Zone d'intervention : Grenoble et alentours<br />
             TVA non applicable, article 293 B du CGI<br />Hébergement : à compléter selon la plateforme utilisée.
           </p>
         </details>
@@ -1693,7 +1613,6 @@ function CartSection({ cartApi }) {
 }
 
 function App() {
-  useLenis();
   const cartApi = useCart();
 
   return (
