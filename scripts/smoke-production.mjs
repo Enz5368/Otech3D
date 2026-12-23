@@ -12,9 +12,11 @@ const checks = [
   ["Babel absent du build", !html.includes("babel.min.js")],
   ["imports ESM externes absents", !html.includes("https://esm.sh/")],
   ["styles Tailwind locales", html.includes('href="tailwind.css"') && !html.includes("cdn.tailwindcss.com")],
+  ["marque complète visible", html.includes("ORELLANATECH")],
   ["appel direct disponible", html.includes("tel:+33771598081")],
   ["email direct disponible", html.includes("mailto:orellanatech37@gmail.com")],
-  ["CTA des pages service vers le contact", serviceDetailScript.includes("index.html#contact")],
+  ["devis service prérempli", serviceDetailScript.includes("index.html?service=")],
+  ["navigation service simplifiée", !serviceDetailScript.includes("service-viewer-shell")],
 ];
 
 for (const [label, passed] of checks) {
@@ -27,7 +29,14 @@ const requiredFiles = [
   "assets/cart-basket-ai.png",
   "assets/camille-mathieu-portfolio.jpg",
   "assets/matheo-hemidy-chef.jpg",
+  "services/domotique-legere.html",
+  "services/logiciels-sur-mesure.html",
+  "services/montage-pc-mac.html",
+  "services/nas-sauvegarde.html",
   "services/reparation-optimisation-pc-mac.html",
+  "services/remplacement-ecran-telephone.html",
+  "services/setup-bureau-teletravail-gaming.html",
+  "services/site-web-personnalise-formulaire.html",
   "domains/domain.css",
   "domains/assistance-informatique.html",
   "domains/web-presence.html",

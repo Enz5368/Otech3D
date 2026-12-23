@@ -564,3 +564,95 @@ body.service-page { background:#101010; color:#f5f5f7; }
   .service-page .service-detail-grid h1 { font-size:clamp(2.7rem,13vw,4.4rem); overflow-wrap:anywhere; }
   .service-page .service-viewer-shell { padding:14px; border-radius:24px; }
 }
+
+/* Clear service pages: direct offer, visible price and details without accordions. */
+.service-page {
+  --bg:#f3f6f8;
+  --surface:#fff;
+  --surface-soft:#eaf1f6;
+  --ink:#102a3c;
+  --muted:#586d7d;
+  --line:#d6e0e8;
+  --amber:#0071e3;
+  --amber-strong:#005fc2;
+  --teal:#0071e3;
+  --teal-dark:#075b9e;
+  --shadow:none;
+  color:var(--ink);
+  background:var(--bg);
+}
+.service-page .site-header{position:sticky;background:#fff;border-bottom:1px solid var(--line);backdrop-filter:none}
+.service-page .brand{color:#102a3c}
+.service-page .nav{min-height:68px}
+.service-page .nav-links{gap:clamp(10px,2vw,24px);color:#43596a;font-size:.88rem}
+.service-page .nav-links a:not(.btn):hover{color:#0071e3}
+.service-page .btn{border-radius:4px;background:#0071e3;color:#fff;box-shadow:none;transition:none}
+.service-page .btn:hover{transform:none;background:#005fc2;box-shadow:none}
+.service-page .btn-secondary{border:1px solid #0071e3;background:#fff;color:#005fc2}
+.service-page .service-detail-hero{padding:42px 0 46px;background:#0b2233;color:#fff}
+.service-page .service-detail-grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);grid-template-areas:"intro visual" "summary visual";align-items:center;gap:18px 54px}
+.service-page .service-detail-grid>div:first-child{grid-area:intro;max-width:680px;padding:0}
+.service-page .service-breadcrumb{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:28px;color:#b5c7d6;font-size:.76rem}
+.service-page .service-breadcrumb a{color:#8dc5ff;text-decoration:underline;text-underline-offset:3px}
+.service-page .service-detail-grid h1{max-width:700px;font-size:clamp(2.6rem,5.2vw,5.3rem);line-height:.98;letter-spacing:-.055em;overflow-wrap:normal}
+.service-page .service-detail-grid>div:first-child>p:not(.eyebrow){max-width:580px;margin-top:18px;color:#d4e0e8;font-size:1.04rem;line-height:1.6}
+.service-page .service-detail-hero .eyebrow{color:#8dc5ff}
+.service-page .service-product-visual{grid-area:visual;position:relative;min-width:0;height:clamp(350px,57vh,610px);margin:0;overflow:hidden;border:1px solid #29475d;border-radius:4px;background:#05090d;box-shadow:none}
+.service-page .service-product-visual img{display:block;width:100%;height:100%;min-height:0;object-fit:contain;transition:none}
+.service-page .service-product-visual:hover img{transform:none;filter:none}
+.service-page .service-summary-card{grid-area:summary;max-width:430px;margin:4px 0 0;padding:20px 22px;border:1px solid #d5e6f4;border-radius:4px;background:#f3f8fc;color:#102a3c;box-shadow:none;backdrop-filter:none}
+.service-page .service-summary-card .service-icon{display:none}
+.service-page .service-summary-card .price{margin:0;color:#005fc2;font-size:1.55rem}
+.service-page .service-summary-card p:not(.price){margin:5px 0 0;color:#506678;font-size:.88rem;line-height:1.45}
+.service-page .service-summary-card .btn{width:auto;margin-top:16px;padding:0 20px}
+.service-page .service-detail-section{padding:52px 0 60px;background:#f3f6f8}
+.service-page .service-content-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch}
+.service-page .service-content-card{padding:22px;border:1px solid #d8e1e8;border-radius:4px;background:#fff;box-shadow:none;backdrop-filter:none}
+.service-page .service-content-card h2{color:#102a3c;font-size:1.15rem;letter-spacing:-.02em}
+.service-page .service-content-card p,.service-page .service-content-card li{color:#526879;font-size:.91rem;line-height:1.55}
+.service-page .service-content-card ul,.service-page .service-content-card ol{margin:14px 0 0;padding-left:18px}
+.service-page .service-content-card li+li{margin-top:7px}
+.service-page .service-extra-details{margin-top:16px;border:1px solid #d8e1e8;border-radius:4px;background:#fff}
+.service-page .service-extra-details summary{padding:16px 20px;color:#075b9e;font-weight:750;cursor:pointer}
+.service-page .service-extra-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:0 14px 14px}
+.service-page .service-extra-grid .service-content-card{padding:18px;border-color:#e4ebf0}
+.service-page .service-cta-band{padding:8px 0 64px;background:#f3f6f8}
+.service-page .service-cta-inner{padding:24px 0;border:0;border-top:1px solid #d2dce4;border-radius:0;background:transparent}
+.service-page .service-cta-inner h2{font-size:clamp(1.5rem,3vw,2rem);letter-spacing:-.04em}
+.service-page .service-cta-inner p{color:#586d7d}
+.service-page .service-accordion,.service-page .service-viewer-shell{display:contents}
+.service-page .service-accordion-panel{display:block;min-height:0;padding:0;border:0;border-radius:0;background:transparent;color:inherit;animation:none}
+.service-page .service-accordion-trigger{display:none}
+.service-page .service-parent-link{color:#005fc2}
+.service-page .web-example-card,.service-page .business-card-option,.service-page .picker-panel,.service-page .picker-summary{border:1px solid #d8e1e8;border-radius:4px;background:#fff;color:#102a3c;box-shadow:none;backdrop-filter:none}
+.service-page .web-example-card p,.service-page .picker-summary p:not(.price){color:#526879}
+.service-page .picker-option,.service-page .segment-option,.service-page select{border-color:#ccd8e1;background:#fff;color:#102a3c}
+.service-page .picker-option strong{color:#102a3c}
+.service-page .picker-option span:not(.mini-card):not(.finish-preview){color:#526879}
+.service-page :focus-visible{outline:2px solid #0071e3;outline-offset:3px}
+@media(max-width:920px){
+  .service-page .service-detail-grid{grid-template-columns:minmax(0,1fr) minmax(280px,.9fr);grid-template-areas:"intro visual" "summary visual";gap:20px 26px}
+  .service-page .service-detail-grid h1{font-size:clamp(2.5rem,6vw,4.2rem)}
+  .service-page .service-product-visual{height:clamp(320px,48vh,480px)}
+  .service-page .service-content-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .service-page .nav-links{gap:12px;font-size:.8rem}
+}
+@media(max-width:640px){
+  .service-page .nav{min-height:62px}
+  .service-page .nav-links{gap:10px;font-size:.72rem}
+  .service-page .nav-links>a:first-child{display:none}
+  .service-page .nav-links .btn{min-height:38px;padding:0 10px}
+  .service-page .service-detail-hero{padding:26px 0 30px}
+  .service-page .service-detail-grid{grid-template-columns:1fr;grid-template-areas:"intro" "summary" "visual";gap:18px}
+  .service-page .service-breadcrumb{margin-bottom:20px}
+  .service-page .service-detail-grid h1{font-size:clamp(2.35rem,11vw,3.8rem)}
+  .service-page .service-detail-grid>div:first-child>p:not(.eyebrow){margin-top:12px;font-size:.98rem}
+  .service-page .service-summary-card{max-width:none;margin:0;padding:16px}
+  .service-page .service-product-visual{height:clamp(245px,70vw,360px)}
+  .service-page .service-detail-section{padding:34px 0 42px}
+  .service-page .service-content-grid{grid-template-columns:1fr;gap:10px}
+  .service-page .service-extra-grid{grid-template-columns:1fr;gap:8px;padding:0 10px 10px}
+  .service-page .service-content-card{padding:17px}
+  .service-page .service-cta-inner{align-items:flex-start;flex-direction:column;padding:20px 0}
+}
+@media(prefers-reduced-motion:reduce){.service-page *, .service-page *::before,.service-page *::after{transition:none!important;animation:none!important}}

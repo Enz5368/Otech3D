@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>OrellanaTech — Services Informatiques & Sites Web · Grenoble</title>
 <meta name="description" content="OrellanaTech : réparation PC/Mac, montage PC, NAS, domotique, sites web, logiciels sur mesure et cartes de visite autour de Grenoble. Devis gratuit en ligne.">
-<meta name="view-transition" content="same-origin">
 <link rel="canonical" href="https://orellanatech.fr/">
 <meta property="og:url" content="https://orellanatech.fr/">
 <meta property="og:site_name" content="OrellanaTech">
@@ -240,31 +239,26 @@
   :focus-visible { outline:2px solid #0071e3; outline-offset:3px; }
   /* Full-screen editorial rhythm inspired by the reference, with OrellanaTech colors. */
   html{scroll-behavior:auto}
-  @view-transition{navigation:auto}
-  ::view-transition-old(domain-01),::view-transition-new(domain-01),::view-transition-old(domain-02),::view-transition-new(domain-02),::view-transition-old(domain-03),::view-transition-new(domain-03),::view-transition-old(domain-04),::view-transition-new(domain-04){animation-duration:.28s}
   main>section{min-height:calc(100svh - 76px);scroll-margin-top:76px}
   #accueil{height:calc(100svh - 76px);min-height:620px;display:grid;place-items:center;padding:18px 2.5vw;background:#dce7f0;overflow:hidden}
   .hero-stage{position:relative;width:min(1440px,100%);height:100%;min-height:584px;overflow:hidden;background:#e8edf1;border:1px solid #cbd6df}
   .hero-ink{position:absolute;inset:3% 3% auto;height:57%;overflow:hidden;background:#071b29;color:#e5f1fa}
-  .hero-word{position:absolute;left:2.5%;bottom:-.13em;margin:0;color:#e5f1fa;font-family:Inter,Arial,sans-serif;font-size:clamp(112px,20vw,286px);font-weight:800;letter-spacing:-.105em;line-height:.78;white-space:nowrap}
+  .hero-word{position:absolute;left:2.5%;bottom:-.13em;margin:0;color:#e5f1fa;font-family:Inter,Arial,sans-serif;font-size:clamp(58px,13.4vw,188px);font-weight:800;letter-spacing:-.105em;line-height:.78;white-space:nowrap}
   .hero-topline{position:absolute;z-index:3;top:7%;left:5%;right:5%;display:flex;align-items:center;justify-content:space-between;color:#f5f8fb;font-size:.74rem;letter-spacing:.04em}
   .hero-wordmark{display:flex;align-items:center;gap:.65rem;font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
   .hero-mark{display:grid;width:27px;height:27px;place-items:center;border:1px solid #8bc7ff;border-radius:50%;color:#8bc7ff;font-size:.68rem}
-  .hero-topline-links{display:flex;gap:clamp(.65rem,2vw,2rem);align-items:center}
-  .hero-topline-links a{color:inherit;text-decoration:none}
-  .hero-topline-links a:last-child{padding:.68rem 1rem;background:#edf5fb;color:#071b29;font-size:.68rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+  .hero-topline-links{display:none}
   .hero-product{position:absolute;z-index:2;top:13%;right:2%;width:57%;height:80%;object-fit:contain;mix-blend-mode:screen}
-  .hero-copy{position:absolute;z-index:4;top:64%;left:6.5%;width:min(42%,520px);color:#071b29}
+  .hero-copy{position:absolute;z-index:4;top:58%;left:6.5%;width:min(42%,520px);color:#071b29}
   .hero-copy .domain-eyebrow{margin:0 0 .65rem;color:#006ecb;font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
   #accueil .hero-copy h1{max-width:570px;margin:0;font-family:Inter,Arial,sans-serif;font-size:clamp(2rem,4.2vw,4.1rem);font-weight:750;letter-spacing:-.065em;line-height:.96}
   .hero-copy p{max-width:430px;margin:.9rem 0 0;color:#405363;font-size:clamp(.92rem,1.15vw,1.08rem);line-height:1.55}
   .hero-actions{display:flex;flex-wrap:wrap;gap:.65rem;margin-top:1.2rem}
   .hero-actions a{display:inline-flex;min-height:44px;align-items:center;justify-content:center;padding:.7rem 1rem;border:1px solid #0071e3;background:#0071e3;color:#fff;font-size:.85rem;font-weight:750;text-decoration:none}
   .hero-actions a+ a{background:transparent;color:#075b9e}
-  .hero-proof{position:absolute;z-index:4;right:5%;bottom:5%;display:grid;gap:.6rem;max-width:220px;color:#0b2233;font-size:.77rem;line-height:1.35}
-  .hero-proof strong{display:block;color:#071b29;font-size:.86rem}
+  .hero-proof{position:absolute;z-index:4;right:5%;bottom:5%;color:#0b2233;font-size:.78rem;line-height:1.35}
+  .hero-proof strong{display:block;color:#071b29;font-size:.83rem}
   .hero-proof a{color:#006ecb;text-decoration:none}
-  .hero-index{position:absolute;z-index:4;left:6.5%;bottom:5%;color:#587082;font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
   #services{display:grid;align-items:center;padding:clamp(3rem,7vh,6rem) 5vw;background:#0b2233;color:#fff}
   .domain-hub-inner{width:min(100%,1400px);margin:auto}
   .domain-heading{display:flex;align-items:end;justify-content:space-between;gap:2rem;margin-bottom:2rem}
@@ -300,21 +294,20 @@
     .hero-ink{inset:2% 2% auto;height:43%}
     .hero-topline{top:5%;left:5%;right:5%}
     .hero-topline-links a:not(:last-child){display:none}
-    .hero-word{left:4%;bottom:-.06em;font-size:clamp(96px,25vw,170px)}
+    .hero-word{left:3%;bottom:-.06em;font-size:clamp(54px,13.5vw,90px);letter-spacing:-.1em}
     .hero-product{top:19%;right:-5%;width:88%;height:54%}
-    .hero-copy{top:55%;left:7%;width:82%}
+    .hero-copy{top:53%;left:7%;width:86%}
     #accueil .hero-copy h1{max-width:490px;font-size:clamp(2rem,9vw,3.35rem)}
     .hero-copy p{max-width:420px}
-    .hero-proof{right:7%;bottom:4%;max-width:140px;font-size:.68rem}
+    .hero-proof{right:7%;bottom:4%;font-size:.68rem}
     .hero-proof strong{font-size:.76rem}
-    .hero-index{left:7%;bottom:4%;max-width:48%;font-size:.62rem}
     #services{padding:4rem 1rem}
     .domain-grid{grid-template-columns:1fr}
     .domain-card{min-height:230px}
     .domain-heading{display:block}
     #pourquoi,#fonctionnement{padding-block:5rem}
   }
-  @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}::view-transition-old(domain-hero),::view-transition-new(domain-hero){animation:none}}
+  @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 </style>
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
@@ -961,33 +954,23 @@ function ConversionHero() {
     <section id="accueil" className="hero-landing">
       <div className="hero-stage">
         <div className="hero-ink" aria-hidden="true">
-          <p className="hero-word">TECH</p>
+          <p className="hero-word">ORELLANATECH</p>
         </div>
         <div className="hero-topline">
           <a className="hero-wordmark" href="#accueil" onClick={(e) => { e.preventDefault(); scrollToId("accueil"); }}>
             <span className="hero-mark" aria-hidden="true">OT</span> OrellanaTech
           </a>
-          <div className="hero-topline-links">
-            <a href="#services" onClick={(e) => { e.preventDefault(); scrollToId("services"); }}>Services</a>
-            <a href="#realisations" onClick={(e) => { e.preventDefault(); scrollToId("realisations"); }}>Réalisations</a>
-            <a href="#contact" onClick={(e) => { e.preventDefault(); scrollToId("contact"); }}>Demander un devis</a>
-          </div>
         </div>
         <img className="hero-product" src="assets/service-repair-hd.png" alt="Ordinateur portable ouvert pour une réparation" fetchPriority="high" />
         <div className="hero-copy">
-          <p className="domain-eyebrow">Grenoble et alentours · particuliers & professionnels</p>
-          <h1>Le numérique, sans prise de tête.</h1>
-          <p>Dépannage informatique, création web et outils utiles pour avancer sereinement.</p>
+          <p className="domain-eyebrow">Assistance informatique · sites web · Grenoble</p>
+          <h1>Une aide simple. Sans détour.</h1>
+          <p>Dépannage PC, sites web et outils numériques à Grenoble.</p>
           <div className="hero-actions">
             <a href="#contact" onClick={(e) => { e.preventDefault(); scrollToId("contact"); }}>Demander un devis gratuit</a>
-            <a href="#services" onClick={(e) => { e.preventDefault(); scrollToId("services"); }}>Voir les services</a>
           </div>
         </div>
-        <p className="hero-index">Assistance · Web · Outils · Maison connectée</p>
-        <div className="hero-proof">
-          <div><strong>Sur Grenoble ou à distance</strong>Selon votre besoin</div>
-          <div><strong>Un contact direct</strong><a href="tel:+33771598081">07 71 59 80 81</a></div>
-        </div>
+        <a className="hero-proof" href="tel:+33771598081"><strong>Besoin d’une réponse ?</strong>07 71 59 80 81</a>
       </div>
     </section>
   );
@@ -1055,7 +1038,7 @@ function ServicesSection() {
         </div>
         <div className="domain-grid">
           {DOMAINS.map((domain) => (
-            <a className="domain-card" href={domain.href} key={domain.number} style={{ "--domain-image": `url("${domain.image}")`, viewTransitionName: `domain-${domain.number}` }}>
+            <a className="domain-card" href={domain.href} key={domain.number} style={{ "--domain-image": `url("${domain.image}")` }}>
               <span className="domain-card-number">{domain.number}</span>
               <div className="domain-card-copy">
                 <h3>{domain.title}</h3>
@@ -1482,11 +1465,17 @@ function FaqSection() {
 function ContactSection({ cart, summary }) {
   const [formMessage, setFormMessage] = useState(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const requestedService = new URLSearchParams(window.location.search).get("service")?.trim() || "";
 
   async function handleSubmit(e) {
     e.preventDefault();
     const form = e.target;
     const data = new FormData(form);
+
+    if (!String(data.get("email") || "").trim() && !String(data.get("telephone") || "").trim()) {
+      setFormMessage({ type: "error", text: "Indiquez votre email ou votre numéro de téléphone pour recevoir une réponse." });
+      return;
+    }
 
     if (!form.checkValidity()) {
       form.reportValidity();
@@ -1525,7 +1514,8 @@ function ContactSection({ cart, summary }) {
       <div className="mx-auto grid max-w-5xl gap-16 px-6 md:grid-cols-[0.85fr_1.15fr]">
         <Reveal>
           <h2 className="text-4xl font-semibold tracking-tight sm:text-5xl">Parlons de votre projet</h2>
-          <p className="mt-4 text-lg text-ink/50">Une panne, un site web, un logiciel sur mesure ou une installation à préparer ? Une demande simple suffit.</p>
+          <p className="mt-4 text-lg text-ink/50">Une réponse directe, un devis avant intervention et aucun paiement en ligne.</p>
+          {requestedService && <p className="mt-5 border-l-2 border-brand-cyan pl-3 font-semibold text-ink">Votre demande : {requestedService}</p>}
 
           <div className="mt-8 flex items-center gap-4 rounded-2xl bg-surface px-5 py-4">
             <CartBasket count={cart.length} size={68} />
@@ -1550,26 +1540,20 @@ function ContactSection({ cart, summary }) {
         <Reveal delay={0.1}>
           <form onSubmit={handleSubmit} action="https://formspree.io/f/mjgdjjyv" method="POST" className="grid gap-5">
             <input type="hidden" name="_subject" value="Nouvelle demande OrellanaTech" />
+            <input type="hidden" name="service_demande" value={requestedService} />
             <label className="absolute -left-[10000px] h-px w-px overflow-hidden" aria-hidden="true">Ne pas remplir ce champ
               <input type="text" name="_gotcha" tabIndex={-1} autoComplete="off" />
             </label>
+            <label className={labelClass}>Prénom <span className="text-ink/30">(facultatif)</span><input type="text" name="prenom" autoComplete="given-name" className={inputClass} /></label>
             <div className="grid gap-5 sm:grid-cols-2">
-              <label className={labelClass}>Prénom *<input type="text" name="prenom" autoComplete="given-name" required className={inputClass} /></label>
-              <label className={labelClass}>Nom<input type="text" name="nom" autoComplete="family-name" className={inputClass} /></label>
+              <label className={labelClass}>Email <span className="text-ink/30">(si vous préférez)</span><input type="email" name="email" autoComplete="email" className={inputClass} /></label>
+              <label className={labelClass}>Téléphone <span className="text-ink/30">(au choix)</span><input type="tel" name="telephone" autoComplete="tel" className={inputClass} /></label>
             </div>
-            <div className="grid gap-5 sm:grid-cols-2">
-              <label className={labelClass}>Email *<input type="email" name="email" autoComplete="email" required className={inputClass} /></label>
-              <label className={labelClass}>Téléphone <span className="text-ink/30">(facultatif)</span><input type="tel" name="telephone" autoComplete="tel" className={inputClass} /></label>
-            </div>
-            <div className="grid gap-5 sm:grid-cols-2">
-              <label className={labelClass}>Ville <span className="text-ink/30">(facultatif)</span><input type="text" name="ville" autoComplete="address-level2" className={inputClass} /></label>
-              <label className={labelClass}>Créneau souhaité<input type="text" name="creneau" placeholder="Ex : soir, samedi, semaine" className={inputClass} /></label>
-            </div>
-            <label className={labelClass}>Décrivez votre besoin *
-              <textarea name="message" rows="4" required placeholder="Expliquez en quelques mots ce qui ne fonctionne pas ou ce que vous souhaitez réaliser…" className={inputClass}></textarea>
+            <label className={labelClass}>Votre besoin <span className="text-ink/30">(facultatif)</span>
+              <textarea name="message" rows="3" placeholder="Quelques mots pour préparer ma réponse…" className={inputClass}></textarea>
             </label>
             <input type="hidden" name="recapitulatif_panier" value={summary} readOnly />
-            <button type="submit" disabled={isSubmitting} className="mt-1 rounded-full bg-ink py-4 text-base font-semibold text-white transition-transform hover:-translate-y-0.5 active:translate-y-0 disabled:cursor-wait disabled:opacity-60">
+            <button type="submit" disabled={isSubmitting} className="mt-1 rounded border-0 bg-brand-cyan py-4 text-base font-semibold text-white disabled:cursor-wait disabled:opacity-60">
               {isSubmitting ? "Envoi en cours…" : "Envoyer ma demande"}
             </button>
             {formMessage && <p role="status" aria-live="polite" className={`rounded-xl border px-4 py-3 text-sm font-medium ${formMessage.type === "error" ? "border-red-200 bg-red-50 text-red-700" : "border-blue-200 bg-blue-50 text-brand-cyan"}`}>{formMessage.text}</p>}
