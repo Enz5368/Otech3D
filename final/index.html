@@ -237,6 +237,38 @@
   #fonctionnement li > span { border-radius:4px; }
   #realisations a { border-radius:4px; box-shadow:none; }
   :focus-visible { outline:2px solid #0071e3; outline-offset:3px; }
+  /* Full-screen editorial rhythm inspired by the reference, with OrellanaTech colors. */
+  html{scroll-behavior:auto}
+  main>section{min-height:100svh;scroll-margin-top:0}
+  #accueil{height:100svh;min-height:620px;display:flex;align-items:center;padding-top:5rem}
+  #accueil>.relative.mx-auto{width:min(100% - 10vw,1400px);border:0;padding:0}
+  #accueil h1{max-width:950px;font-size:clamp(64px,9vw,132px);line-height:.98}
+  #services{display:flex;align-items:center;padding-block:5rem}
+  #services>.relative.mx-auto{width:min(100% - 10vw,1400px)}
+  #services .service-showcase{min-width:0}
+  #services .service-tabs{margin-top:2rem;margin-bottom:2rem}
+  #services .service-product-card{min-height:clamp(340px,52vh,520px)}
+  #realisations{display:flex;align-items:center;padding-block:5rem}
+  #panier{min-height:100svh;display:flex;align-items:center}
+  #pourquoi,#fonctionnement{min-height:100svh;display:flex;align-items:center}
+  .service-card-link{touch-action:pan-y;user-select:none}
+  .service-card-link[data-swiping="true"]{overscroll-behavior-x:contain}
+  .service-progress{display:flex;align-items:center;gap:8px;margin-top:12px;color:#d8e6f3;font-size:.75rem}
+  .service-progress-track{height:4px;flex:1;background:#ffffff30}
+  .service-progress-track span{display:block;height:100%;background:#2997ff}
+  .service-skeleton{min-height:1em;border-radius:2px;background:linear-gradient(90deg,#ffffff12,#ffffff2b,#ffffff12);background-size:200% 100%}
+  .service-theme-toggle{border:1px solid #80bfff;background:transparent;color:#fff;padding:6px 9px;font-size:.75rem}
+  .service-card-link[data-theme="light"] .service-product-card{background:#e8f1f8;color:#142f43}
+  .service-card-link[data-theme="light"] .service-product-card h3,.service-card-link[data-theme="light"] .service-product-card p{color:#142f43}
+  @media(max-width:700px){
+    main>section{min-height:100svh}
+    #accueil{min-height:100svh;padding-block:6rem 3rem}
+    #accueil h1{font-size:clamp(46px,12vw,72px)}
+    #services{padding-block:5rem}
+    #services .service-product-card{min-height:0}
+    #pourquoi,#fonctionnement{padding-block:5rem}
+  }
+  @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
 </style>
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
@@ -974,12 +1006,23 @@ const SERVICE_IMAGES = [
 
 function ServiceCard({ s, spriteIndex, onAdd }) {
   const imagePath = `assets/${SERVICE_IMAGES[spriteIndex]}`;
+  const [lightTheme, setLightTheme] = useState(false);
+  const [loaded, setLoaded] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const touchStart = useRef(null);
+  function onTouchEnd(event) {
+    if (touchStart.current == null) return;
+    const distance = event.changedTouches[0].clientX - touchStart.current;
+    setProgress((value) => Math.max(0, Math.min(100, value + (distance < -35 ? 25 : distance > 35 ? -25 : 0))));
+    touchStart.current = null;
+  }
   return (
-    <div className="service-card-link">
+    <div className="service-card-link" data-theme={lightTheme ? "light" : "dark"} onTouchStart={(event) => { touchStart.current = event.touches[0].clientX; }} onTouchEnd={onTouchEnd}>
       <TiltCard className={`service-product-card h-full ${s.example ? "is-example" : ""}`}>
       <div className="flex h-full flex-col">
         <div className="service-media" style={{ "--service-image": `url("${imagePath}")` }}>
-          <img className="service-image-hd" src={imagePath} alt="" loading="lazy" />
+          {!loaded && <div className="service-skeleton absolute inset-0" aria-hidden="true" />}
+          <img className="service-image-hd" src={imagePath} alt="" loading="lazy" onLoad={() => setLoaded(true)} />
           {s.example && <span className="portfolio-label">PROJET RÉALISÉ</span>}
         </div>
         <div className="flex flex-1 flex-col gap-2 p-5">
@@ -990,6 +1033,7 @@ function ServiceCard({ s, spriteIndex, onAdd }) {
           <a href={s.href} target={s.external ? "_blank" : undefined} rel={s.external ? "noopener noreferrer" : undefined} className="font-semibold text-[#2997ff]">{s.linkLabel || "Voir la page du service"} <span className="service-link-arrow">›</span></a>
           {!s.external && !s.example && <button type="button" onClick={() => onAdd(s, spriteIndex)} aria-label={`Ajouter ${s.title} au panier`} className="rounded border border-[#80bfff] bg-[#0071e3] px-3 py-2 text-sm font-bold text-white hover:bg-[#005bb9]">+ Panier</button>}
         </div>
+        <div className="service-progress"><span>Avancement</span><div className="service-progress-track"><span style={{ width: `${progress}%` }} /></div><button type="button" aria-pressed={lightTheme} onClick={() => setLightTheme((value) => !value)} className="service-theme-toggle">Thème</button></div>
         </div>
       </div>
       </TiltCard>
