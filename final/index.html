@@ -243,9 +243,28 @@
   @view-transition{navigation:auto}
   ::view-transition-old(domain-01),::view-transition-new(domain-01),::view-transition-old(domain-02),::view-transition-new(domain-02),::view-transition-old(domain-03),::view-transition-new(domain-03),::view-transition-old(domain-04),::view-transition-new(domain-04){animation-duration:.28s}
   main>section{min-height:calc(100svh - 76px);scroll-margin-top:76px}
-  #accueil{height:calc(100svh - 76px);min-height:544px;display:flex;align-items:center;padding-top:0}
-  #accueil>.relative.mx-auto{width:min(100% - 10vw,1400px);border:0;padding:0}
-  #accueil h1{max-width:950px;font-size:clamp(64px,9vw,132px);line-height:.98}
+  #accueil{height:calc(100svh - 76px);min-height:620px;display:grid;place-items:center;padding:18px 2.5vw;background:#dce7f0;overflow:hidden}
+  .hero-stage{position:relative;width:min(1440px,100%);height:100%;min-height:584px;overflow:hidden;background:#e8edf1;border:1px solid #cbd6df}
+  .hero-ink{position:absolute;inset:3% 3% auto;height:57%;overflow:hidden;background:#071b29;color:#e5f1fa}
+  .hero-word{position:absolute;left:2.5%;bottom:-.13em;margin:0;color:#e5f1fa;font-family:Inter,Arial,sans-serif;font-size:clamp(112px,20vw,286px);font-weight:800;letter-spacing:-.105em;line-height:.78;white-space:nowrap}
+  .hero-topline{position:absolute;z-index:3;top:7%;left:5%;right:5%;display:flex;align-items:center;justify-content:space-between;color:#f5f8fb;font-size:.74rem;letter-spacing:.04em}
+  .hero-wordmark{display:flex;align-items:center;gap:.65rem;font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+  .hero-mark{display:grid;width:27px;height:27px;place-items:center;border:1px solid #8bc7ff;border-radius:50%;color:#8bc7ff;font-size:.68rem}
+  .hero-topline-links{display:flex;gap:clamp(.65rem,2vw,2rem);align-items:center}
+  .hero-topline-links a{color:inherit;text-decoration:none}
+  .hero-topline-links a:last-child{padding:.68rem 1rem;background:#edf5fb;color:#071b29;font-size:.68rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+  .hero-product{position:absolute;z-index:2;top:13%;right:2%;width:57%;height:80%;object-fit:contain;mix-blend-mode:screen}
+  .hero-copy{position:absolute;z-index:4;top:64%;left:6.5%;width:min(42%,520px);color:#071b29}
+  .hero-copy .domain-eyebrow{margin:0 0 .65rem;color:#006ecb;font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+  #accueil .hero-copy h1{max-width:570px;margin:0;font-family:Inter,Arial,sans-serif;font-size:clamp(2rem,4.2vw,4.1rem);font-weight:750;letter-spacing:-.065em;line-height:.96}
+  .hero-copy p{max-width:430px;margin:.9rem 0 0;color:#405363;font-size:clamp(.92rem,1.15vw,1.08rem);line-height:1.55}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:.65rem;margin-top:1.2rem}
+  .hero-actions a{display:inline-flex;min-height:44px;align-items:center;justify-content:center;padding:.7rem 1rem;border:1px solid #0071e3;background:#0071e3;color:#fff;font-size:.85rem;font-weight:750;text-decoration:none}
+  .hero-actions a+ a{background:transparent;color:#075b9e}
+  .hero-proof{position:absolute;z-index:4;right:5%;bottom:5%;display:grid;gap:.6rem;max-width:220px;color:#0b2233;font-size:.77rem;line-height:1.35}
+  .hero-proof strong{display:block;color:#071b29;font-size:.86rem}
+  .hero-proof a{color:#006ecb;text-decoration:none}
+  .hero-index{position:absolute;z-index:4;left:6.5%;bottom:5%;color:#587082;font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
   #services{display:grid;align-items:center;padding:clamp(3rem,7vh,6rem) 5vw;background:#0b2233;color:#fff}
   .domain-hub-inner{width:min(100%,1400px);margin:auto}
   .domain-heading{display:flex;align-items:end;justify-content:space-between;gap:2rem;margin-bottom:2rem}
@@ -276,8 +295,19 @@
   .service-card-link[data-theme="light"] .service-product-card h3,.service-card-link[data-theme="light"] .service-product-card p{color:#142f43}
   @media(max-width:700px){
     main>section{min-height:calc(100svh - 68px)}
-    #accueil{height:calc(100svh - 68px);min-height:520px;padding-block:2rem}
-    #accueil h1{font-size:clamp(46px,12vw,72px)}
+    #accueil{height:auto;min-height:calc(100svh - 68px);padding:10px 3vw}
+    .hero-stage{height:max(650px,calc(100svh - 88px));min-height:650px}
+    .hero-ink{inset:2% 2% auto;height:43%}
+    .hero-topline{top:5%;left:5%;right:5%}
+    .hero-topline-links a:not(:last-child){display:none}
+    .hero-word{left:4%;bottom:-.06em;font-size:clamp(96px,25vw,170px)}
+    .hero-product{top:19%;right:-5%;width:88%;height:54%}
+    .hero-copy{top:55%;left:7%;width:82%}
+    #accueil .hero-copy h1{max-width:490px;font-size:clamp(2rem,9vw,3.35rem)}
+    .hero-copy p{max-width:420px}
+    .hero-proof{right:7%;bottom:4%;max-width:140px;font-size:.68rem}
+    .hero-proof strong{font-size:.76rem}
+    .hero-index{left:7%;bottom:4%;max-width:48%;font-size:.62rem}
     #services{padding:4rem 1rem}
     .domain-grid{grid-template-columns:1fr}
     .domain-card{min-height:230px}
@@ -928,17 +958,35 @@ function Hero({ onVideoReady }) {
 
 function ConversionHero() {
   return (
-    <section id="accueil" className="relative overflow-hidden bg-[#07141d] py-14 text-white sm:py-20">
-      <div aria-hidden="true" className="absolute -right-28 -top-24 h-72 w-72 rounded-full bg-brand-cyan/25 blur-3xl" />
-      <div className="relative mx-auto max-w-6xl px-4">
-        <div>
-          <p className="text-sm font-semibold text-[#8dc5ff]">Grenoble et alentours · particuliers, indépendants et petites entreprises</p>
-          <h1 className="mt-4 max-w-3xl text-4xl font-extrabold tracking-tight sm:text-6xl">Dépannage informatique et création de sites web à Grenoble.</h1>
-          <p className="mt-5 max-w-2xl text-lg leading-8 text-white/70">Une aide locale pour vos appareils et vos projets numériques.</p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <a href="#contact" onClick={(e) => { e.preventDefault(); scrollToId("contact"); }} className="rounded-full bg-brand-cyan px-6 py-3.5 text-center font-bold text-white shadow-lg shadow-brand-cyan/25 transition hover:bg-[#0071e3]">Demander une estimation gratuite</a>
-            <a href="#services" onClick={(e) => { e.preventDefault(); scrollToId("services"); }} className="rounded-full border border-white/25 px-6 py-3.5 text-center font-bold text-white transition hover:bg-white/10">Découvrir les services</a>
+    <section id="accueil" className="hero-landing">
+      <div className="hero-stage">
+        <div className="hero-ink" aria-hidden="true">
+          <p className="hero-word">TECH</p>
+        </div>
+        <div className="hero-topline">
+          <a className="hero-wordmark" href="#accueil" onClick={(e) => { e.preventDefault(); scrollToId("accueil"); }}>
+            <span className="hero-mark" aria-hidden="true">OT</span> OrellanaTech
+          </a>
+          <div className="hero-topline-links">
+            <a href="#services" onClick={(e) => { e.preventDefault(); scrollToId("services"); }}>Services</a>
+            <a href="#realisations" onClick={(e) => { e.preventDefault(); scrollToId("realisations"); }}>Réalisations</a>
+            <a href="#contact" onClick={(e) => { e.preventDefault(); scrollToId("contact"); }}>Demander un devis</a>
           </div>
+        </div>
+        <img className="hero-product" src="assets/service-repair-hd.png" alt="Ordinateur portable ouvert pour une réparation" fetchPriority="high" />
+        <div className="hero-copy">
+          <p className="domain-eyebrow">Grenoble et alentours · particuliers & professionnels</p>
+          <h1>Le numérique, sans prise de tête.</h1>
+          <p>Dépannage informatique, création web et outils utiles pour avancer sereinement.</p>
+          <div className="hero-actions">
+            <a href="#contact" onClick={(e) => { e.preventDefault(); scrollToId("contact"); }}>Demander un devis gratuit</a>
+            <a href="#services" onClick={(e) => { e.preventDefault(); scrollToId("services"); }}>Voir les services</a>
+          </div>
+        </div>
+        <p className="hero-index">Assistance · Web · Outils · Maison connectée</p>
+        <div className="hero-proof">
+          <div><strong>Sur Grenoble ou à distance</strong>Selon votre besoin</div>
+          <div><strong>Un contact direct</strong><a href="tel:+33771598081">07 71 59 80 81</a></div>
         </div>
       </div>
     </section>
