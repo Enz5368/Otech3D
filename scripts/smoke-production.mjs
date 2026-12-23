@@ -5,6 +5,9 @@ import { join, resolve } from "node:path";
 const productionRoot = resolve(import.meta.dirname, "..", "deploy-dist");
 const html = await readFile(join(productionRoot, "index.html"), "utf8");
 const serviceDetailScript = await readFile(join(productionRoot, "assets", "service-detail.js"), "utf8");
+const domainCss = await readFile(join(productionRoot, "domains", "domain.css"), "utf8");
+const deployConfig = await readFile(join(import.meta.dirname, "..", "deploy", "nginx-orellanatech.conf"), "utf8");
+const offerCardCount = (html.match(/className:"offer-card"/g) || []).length;
 
 const checks = [
   ["point de montage", html.includes('id="root"')],
@@ -13,7 +16,10 @@ const checks = [
   ["imports ESM externes absents", !html.includes("https://esm.sh/")],
   ["styles Tailwind locales", html.includes('href="tailwind.css"') && !html.includes("cdn.tailwindcss.com")],
   ["marque complète visible", html.includes("ORELLANATECH")],
-  ["quatre accès directs aux domaines", html.includes("hero-service-hub") && html.includes("domains/maison-connectee.html")],
+  ["trois offres directes", offerCardCount === 3 && html.includes("domains/web-presence.html") && html.includes("domains/assistance-informatique.html") && html.includes("domains/maison-connectee.html") && !html.includes("hero-service-hub")],
+  ["visuel studio présent", html.includes("assets/intro-studio-cold.png")],
+  ["transition zoom entre les pages", html.includes("@view-transition") && domainCss.includes(".hero.offer-web{view-transition-name:offer-web}") && domainCss.includes(".hero.offer-pc{view-transition-name:offer-pc}") && domainCss.includes(".hero.offer-nas{view-transition-name:offer-nas}")],
+  ["ancienne URL redirigée", deployConfig.includes("location = /domains/outils-sur-mesure.html") && deployConfig.includes("return 301 /domains/web-presence.html")],
   ["appel direct disponible", html.includes("tel:+33771598081")],
   ["email direct disponible", html.includes("mailto:orellanatech37@gmail.com")],
   ["devis service prérempli", serviceDetailScript.includes("index.html?service=")],
@@ -27,6 +33,7 @@ for (const [label, passed] of checks) {
 const requiredFiles = [
   "tailwind.css",
   "assets/logo-sts.png",
+  "assets/intro-studio-cold.png",
   "assets/cart-basket-ai.png",
   "assets/camille-mathieu-portfolio.jpg",
   "assets/matheo-hemidy-chef.jpg",
