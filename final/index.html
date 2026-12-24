@@ -26,6 +26,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
 <style>
   #ot-intro{--blue:#0071e3;--blue2:#2997ff;position:relative;z-index:70;height:220vh;background:transparent;color:#fff;font-family:Inter,sans-serif;isolation:isolate}
   .ot-sticky{position:sticky;top:0;height:100vh;overflow:hidden;background:#f4f7fb;transition:background-color .15s linear}
@@ -290,6 +291,43 @@
     #pourquoi,#fonctionnement{padding-block:5rem}
   }
   @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}::view-transition-group(offer-web),::view-transition-group(offer-pc),::view-transition-group(offer-nas),::view-transition-new(offer-web),::view-transition-new(offer-pc),::view-transition-new(offer-nas){animation-duration:1ms!important}}
+  /* Editorial layout inspired by Mathéo Hemidy. */
+  body{font-family:'DM Sans',sans-serif;color:#141b2d;background:#f4f1ea}
+  header{background:#f4f1ea!important;border-color:rgba(20,27,45,.12)!important;backdrop-filter:none!important}
+  header nav{max-width:1400px!important;width:90%;padding:20px 0!important}
+  header nav>a{color:#141b2d!important;letter-spacing:-.03em}
+  header #main-navigation>a:not(:last-child){color:#141b2d}
+  header #main-navigation>a:last-child{background:#141b2d!important;color:#fff!important;box-shadow:none!important;border-radius:0!important;padding:14px 20px}
+  #accueil{background:#f4f1ea;color:#141b2d}
+  .offer-masthead{position:relative;min-height:calc(100svh - 76px);overflow:hidden;background:#141b2d;isolation:isolate}
+  .offer-masthead-inner{display:block;width:min(100% - 10vw,1400px);padding:100px 0;margin:auto}
+  .offer-masthead-image{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;opacity:.62}
+  .offer-masthead:after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(20,27,45,.91),rgba(20,27,45,.45) 70%,rgba(20,27,45,.28))}
+  .offer-masthead-copy{max-width:750px;color:#fff}
+  .offer-masthead-copy .domain-eyebrow{color:#f4f1ea;font-size:.86rem;letter-spacing:.08em}
+  #accueil .offer-masthead-copy h1{font-family:'DM Serif Display',Georgia,serif;font-size:clamp(3.5rem,7vw,7.2rem);font-weight:400;line-height:.98;letter-spacing:-.035em;color:#fff}
+  .offer-masthead-copy>p{color:#f4f1ea}
+  .hero-cta{display:inline-flex;align-items:center;min-height:52px;margin-top:30px;padding:0 22px;background:#ff5a4e;color:#141b2d;font-weight:700;text-decoration:none}
+  #services.offer-picker{width:min(100% - 10vw,1400px);margin:auto;padding:125px 0 130px;background:transparent;color:#141b2d}
+  #services.offer-picker h2{max-width:750px;margin:0 0 38px;font-family:'DM Serif Display',Georgia,serif;font-size:clamp(2.6rem,5vw,5rem);font-weight:400;line-height:1.04;letter-spacing:-.035em}
+  .offer-cards{gap:20px}
+  .offer-card{min-height:clamp(270px,30vw,410px)}
+  .offer-card-title{font-family:'DM Serif Display',Georgia,serif;font-size:clamp(1.6rem,2.4vw,2.2rem);font-weight:400}
+  .offer-card b{color:#fff}
+  #realisations{background:#e8e4dc!important;padding-block:125px;min-height:0}
+  #realisations>.mx-auto,#contact>.mx-auto,footer>.mx-auto{max-width:1400px!important;width:90%}
+  #realisations h2,#contact h2{font-family:'DM Serif Display',Georgia,serif;font-weight:400;letter-spacing:-.035em;font-size:clamp(2.6rem,4vw,4.6rem)}
+  #realisations a{background:#f4f1ea;border:0;border-radius:0!important}
+  #realisations a span{color:#9e3029}
+  #contact{background:#f4f1ea;min-height:0;padding-block:125px}
+  #contact label{color:#414857}
+  #contact input,#contact textarea{background:#fff;border-radius:0!important;color:#141b2d}
+  #contact button[type=submit]{background:#ff5a4e;color:#141b2d;border-radius:0!important}
+  footer{background:#141b2d!important;color:#d9dce2!important}
+  footer p,footer a{color:inherit!important}
+  footer details{color:#141b2d}
+  :focus-visible{outline:3px solid #ff5a4e;outline-offset:3px}
+  @media(max-width:700px){header nav{width:calc(100% - 40px);padding:14px 0!important}#main-navigation{background:#f4f1ea!important}.offer-masthead{min-height:calc(100svh - 68px)}.offer-masthead-inner{width:calc(100% - 40px);padding:70px 0}.offer-masthead-image{position:absolute;aspect-ratio:auto}.offer-masthead-copy h1{font-size:clamp(3.2rem,13vw,5rem)!important}#services.offer-picker{width:calc(100% - 40px);padding:80px 0}.offer-card{min-height:230px}#realisations,#contact{padding-block:80px}#realisations>.mx-auto,#contact>.mx-auto,footer>.mx-auto{width:100%}}
 </style>
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
@@ -701,7 +739,7 @@ function Header() {
           ))}
           <a href="#contact" onClick={(e) => { e.preventDefault(); go("contact"); }}
             className="rounded-full bg-brand-amber px-4 py-2 text-center font-bold text-white shadow-lg shadow-brand-amber/30 transition-transform hover:-translate-y-0.5">
-            Demander une estimation
+            Demander mon devis
           </a>
         </div>
       </nav>
@@ -937,14 +975,15 @@ function ConversionHero() {
         <div className="offer-masthead-inner">
           <div className="offer-masthead-copy">
             <p className="domain-eyebrow">ORELLANATECH · GRENOBLE</p>
-            <h1>Le numérique, bien pensé.</h1>
-            <p>Trois offres pour créer, équiper et connecter votre activité.</p>
+            <h1>Votre projet numérique,<br /><em>entre de bonnes mains.</em></h1>
+            <p>Je crée votre site ou logiciel, monte votre PC et installe vos équipements connectés à Grenoble et alentours.</p>
+            <a className="hero-cta" href="#services" onClick={(e) => { e.preventDefault(); scrollToId("services"); }}>Choisir mon service ↗</a>
           </div>
           <img className="offer-masthead-image" src="assets/intro-studio-cold.png" alt="Espace de travail avec ordinateurs, NAS et équipements connectés" />
         </div>
       </div>
       <div id="services" className="offer-picker">
-        <h2>Choisissez votre offre</h2>
+        <h2>De quoi avez-vous besoin ?</h2>
         <nav className="offer-cards" aria-label="Nos trois offres">
           <a className="offer-card" href="domains/web-presence.html" style={{ viewTransitionName: "offer-web" }}>
             <img src="assets/service-web-hd.png" alt="" />
