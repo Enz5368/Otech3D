@@ -313,6 +313,8 @@
   .offer-cards{gap:20px}
   .offer-card{min-height:clamp(270px,30vw,410px)}
   .offer-card-title{font-family:'DM Serif Display',Georgia,serif;font-size:clamp(1.6rem,2.4vw,2.2rem);font-weight:400}
+  .offer-card-label{display:block;margin-bottom:10px;font:600 .75rem 'DM Sans',sans-serif;letter-spacing:.04em;color:#e5e9ef}
+  .offer-card-title{display:block;max-width:330px}
   .offer-card b{color:#fff}
   #realisations{background:#e8e4dc!important;padding-block:125px;min-height:0}
   #realisations>.mx-auto,#contact>.mx-auto,footer>.mx-auto{max-width:1400px!important;width:90%}
@@ -627,7 +629,7 @@ function scrollToId(id) {
   if (!target) return;
   const headerHeight = document.querySelector("header")?.getBoundingClientRect().height || 0;
   const top = window.scrollY + target.getBoundingClientRect().top - headerHeight;
-  window.scrollTo({ top, behavior: "auto" });
+  window.scrollTo({ top, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
 }
 
 function useCart() {
@@ -990,6 +992,28 @@ function Hero({ onVideoReady }) {
 /* ============================== Conversion hero ============================== */
 
 function ConversionHero() {
+  function openOffer(event) {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || window.matchMedia("(prefers-reduced-motion: reduce)").matches || "CSSViewTransitionRule" in window) return;
+    const link = event.currentTarget;
+    const rect = link.getBoundingClientRect();
+    if (!rect.width || !rect.height || !link.animate) return;
+    event.preventDefault();
+    const destination = link.href;
+    const overlay = link.cloneNode(true);
+    overlay.setAttribute("aria-hidden", "true");
+    Object.assign(overlay.style, { position: "fixed", zIndex: "9999", margin: "0", left: `${rect.left}px`, top: `${rect.top}px`, width: `${rect.width}px`, height: `${rect.height}px`, minHeight: "0", pointerEvents: "none", viewTransitionName: "none" });
+    document.body.appendChild(overlay);
+    try { sessionStorage.setItem("offer-transition", "1"); } catch { /* Navigation still works without storage. */ }
+    const animation = overlay.animate([
+      { left: `${rect.left}px`, top: `${rect.top}px`, width: `${rect.width}px`, height: `${rect.height}px`, borderRadius: "0" },
+      { left: "0px", top: "0px", width: `${window.innerWidth}px`, height: `${window.innerHeight}px`, borderRadius: "0" },
+    ], { duration: 520, easing: "cubic-bezier(.22,.74,.24,1)", fill: "forwards" });
+    let navigated = false;
+    const navigate = () => { if (!navigated) { navigated = true; window.location.assign(destination); } };
+    animation.finished.then(navigate, navigate);
+    window.setTimeout(navigate, 800);
+    window.addEventListener("pageshow", () => overlay.remove(), { once: true });
+  }
   return (
     <section id="accueil" className="hero-landing">
       <div className="offer-masthead">
@@ -1006,17 +1030,17 @@ function ConversionHero() {
       <div id="services" className="offer-picker">
         <h2>De quoi avez-vous besoin ?</h2>
         <nav className="offer-cards" aria-label="Nos trois offres">
-          <a className="offer-card" href="domains/web-presence.html" style={{ viewTransitionName: "offer-web" }}>
+          <a className="offer-card" href="domains/web-presence.html" onClick={openOffer} style={{ viewTransitionName: "offer-web" }}>
             <img src="assets/service-web-hd.png" alt="" />
-            <span className="offer-card-copy"><span className="offer-card-title">Création de site / logiciel</span><b aria-hidden="true">↗</b></span>
+            <span className="offer-card-copy"><span><span className="offer-card-label">Site web & logiciel</span><span className="offer-card-title">Donnez vie à votre projet en ligne.</span></span><b aria-hidden="true">↗</b></span>
           </a>
-          <a className="offer-card" href="domains/assistance-informatique.html" style={{ viewTransitionName: "offer-pc" }}>
+          <a className="offer-card" href="domains/assistance-informatique.html" onClick={openOffer} style={{ viewTransitionName: "offer-pc" }}>
             <img src="assets/service-pc-build-hd.png" alt="" />
-            <span className="offer-card-copy"><span className="offer-card-title">Montage PC / setup</span><b aria-hidden="true">↗</b></span>
+            <span className="offer-card-copy"><span><span className="offer-card-label">Montage PC & setup</span><span className="offer-card-title">Un PC prêt à travailler ou à jouer.</span></span><b aria-hidden="true">↗</b></span>
           </a>
-          <a className="offer-card" href="domains/maison-connectee.html" style={{ viewTransitionName: "offer-nas" }}>
+          <a className="offer-card" href="domains/maison-connectee.html" onClick={openOffer} style={{ viewTransitionName: "offer-nas" }}>
             <img src="assets/service-nas-hd.png" alt="" />
-            <span className="offer-card-copy"><span className="offer-card-title">NAS et domotique</span><b aria-hidden="true">↗</b></span>
+            <span className="offer-card-copy"><span><span className="offer-card-label">Stockage & maison connectée</span><span className="offer-card-title">Vos fichiers et votre maison connectés.</span></span><b aria-hidden="true">↗</b></span>
           </a>
         </nav>
       </div>
