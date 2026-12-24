@@ -1019,6 +1019,7 @@ function ConversionHero() {
     if (!rect.width || !rect.height || !link.animate) return;
     event.preventDefault();
     const destination = link.href;
+    const destinationHeaderHeight = window.matchMedia("(max-width: 680px)").matches ? 68 : 76;
     const overlay = link.cloneNode(true);
     overlay.setAttribute("aria-hidden", "true");
     Object.assign(overlay.style, { position: "fixed", zIndex: "9999", margin: "0", left: `${rect.left}px`, top: `${rect.top}px`, width: `${rect.width}px`, height: `${rect.height}px`, minHeight: "0", pointerEvents: "none", viewTransitionName: "none" });
@@ -1026,7 +1027,7 @@ function ConversionHero() {
     try { sessionStorage.setItem("offer-transition", "1"); } catch { /* Navigation still works without storage. */ }
     const animation = overlay.animate([
       { left: `${rect.left}px`, top: `${rect.top}px`, width: `${rect.width}px`, height: `${rect.height}px`, borderRadius: "0" },
-      { left: "0px", top: "0px", width: `${window.innerWidth}px`, height: `${window.innerHeight}px`, borderRadius: "0" },
+      { left: "0px", top: `${destinationHeaderHeight}px`, width: `${document.documentElement.clientWidth}px`, height: `${Math.max(0, window.innerHeight - destinationHeaderHeight)}px`, borderRadius: "0" },
     ], { duration: 1000, easing: "cubic-bezier(.4,0,.2,1)", fill: "forwards" });
     let navigated = false;
     const navigate = () => { if (!navigated) { navigated = true; window.location.assign(destination); } };
