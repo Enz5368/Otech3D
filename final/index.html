@@ -259,6 +259,11 @@
   .offer-card-title{max-width:270px;font-size:clamp(1.2rem,1.8vw,1.65rem);font-weight:650;letter-spacing:-.025em;line-height:1.15}
   .offer-card b{flex:none;color:#b8dcff;font-size:1.45rem;font-weight:400}
   .offer-card:focus-visible{outline:3px solid #0071e3;outline-offset:4px}
+  .offer-transition-active::before{animation:offer-card-shade-out 1s cubic-bezier(.4,0,.2,1) forwards}
+  .offer-transition-active .offer-card-copy{animation:offer-card-shade-out .55s ease forwards}
+  .offer-transition-shade{position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(90deg,rgba(20,27,45,.95),rgba(20,27,45,.7) 58%,rgba(20,27,45,.28));animation:offer-hero-shade-in 1s cubic-bezier(.4,0,.2,1) forwards}
+  @keyframes offer-card-shade-out{from{opacity:1}to{opacity:0}}
+  @keyframes offer-hero-shade-in{from{opacity:0}to{opacity:1}}
   ::view-transition-group(offer-web),::view-transition-group(offer-pc),::view-transition-group(offer-nas){animation-duration:720ms;animation-timing-function:cubic-bezier(.22,.74,.24,1)}
   ::view-transition-old(offer-web),::view-transition-old(offer-pc),::view-transition-old(offer-nas){animation-duration:250ms}
   ::view-transition-new(offer-web),::view-transition-new(offer-pc),::view-transition-new(offer-nas){animation-duration:720ms;animation-timing-function:cubic-bezier(.22,.74,.24,1)}
@@ -1022,6 +1027,10 @@ function ConversionHero() {
     const destinationHeaderHeight = window.matchMedia("(max-width: 680px)").matches ? 68 : 76;
     const overlay = link.cloneNode(true);
     overlay.setAttribute("aria-hidden", "true");
+    overlay.classList.add("offer-transition-active");
+    const shade = document.createElement("span");
+    shade.className = "offer-transition-shade";
+    overlay.appendChild(shade);
     Object.assign(overlay.style, { position: "fixed", zIndex: "9999", margin: "0", left: `${rect.left}px`, top: `${rect.top}px`, width: `${rect.width}px`, height: `${rect.height}px`, minHeight: "0", pointerEvents: "none", viewTransitionName: "none" });
     document.body.appendChild(overlay);
     try { sessionStorage.setItem("offer-transition", "1"); } catch { /* Navigation still works without storage. */ }
