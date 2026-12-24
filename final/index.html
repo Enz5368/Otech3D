@@ -238,7 +238,6 @@
   #fonctionnement li > span { border-radius:4px; }
   #realisations a { border-radius:4px; box-shadow:none; }
   :focus-visible { outline:2px solid #0071e3; outline-offset:3px; }
-  @view-transition{navigation:auto}
   html{scroll-behavior:auto}
   main>section{min-height:calc(100svh - 76px);scroll-margin-top:76px}
   #accueil{min-height:calc(100svh - 76px);height:auto;display:flex;flex-direction:column;background:#f4f7fa;color:#102a3c}
@@ -353,15 +352,15 @@
   }
   /* Hero typographique : bande sombre et introduction claire. */
   .offer-masthead{display:block;min-height:calc(100svh - 76px);overflow:visible;background:#f4f1ea;color:#141b2d}
-  .hero-wordmark-band{min-height:clamp(190px,30svh,360px);display:flex;align-items:end;overflow:hidden;background:#141b2d}
-  .hero-wordmark{display:block;width:min(calc(100% - 10vw),1400px);margin:0 auto -.105em;color:#f4f1ea;font-family:'DM Sans',sans-serif;font-size:clamp(2.6rem,12.4vw,12rem);font-weight:700;letter-spacing:-.075em;line-height:1;white-space:nowrap}
+  .hero-wordmark-band{min-height:clamp(190px,32svh,440px);display:flex;align-items:end;overflow:hidden;background:#141b2d}
+  .hero-wordmark{display:block;width:100%;margin:0 auto -.08em;color:#f4f1ea;font-family:'DM Sans',sans-serif;font-size:clamp(2.8rem,14vw,23rem);font-weight:700;letter-spacing:-.075em;line-height:1;text-align:center;white-space:nowrap;mask-image:linear-gradient(to bottom,#000 52%,transparent 100%);-webkit-mask-image:linear-gradient(to bottom,#000 52%,transparent 100%)}
   .offer-masthead-inner{display:flex;width:min(calc(100% - 10vw),1400px);min-height:clamp(300px,42svh,520px);align-items:center;margin:auto;padding:clamp(44px,5vw,76px) 0}
   .offer-masthead-copy{max-width:760px;color:#141b2d}
   .offer-masthead-copy .domain-eyebrow{color:#8e332c}
   #accueil .offer-masthead-copy h1{max-width:850px;color:#141b2d;font-size:clamp(3rem,5.5vw,5.7rem);line-height:1}
   .offer-masthead-copy>p{max-width:570px;color:#455062;font-size:1.05rem;line-height:1.65}
   .offer-masthead:after{display:none}
-  @media(max-width:700px){.offer-masthead{min-height:calc(100svh - 68px)}.hero-wordmark-band{min-height:clamp(160px,26svh,240px)}.hero-wordmark{width:calc(100% - 40px);font-size:clamp(2rem,12vw,5.25rem)}.offer-masthead-inner{width:calc(100% - 40px);min-height:0;padding:64px 0 80px}#accueil .offer-masthead-copy h1{font-size:clamp(2.9rem,11vw,4.2rem)!important}}
+  @media(max-width:700px){.offer-masthead{min-height:calc(100svh - 68px)}.hero-wordmark-band{min-height:clamp(160px,26svh,240px)}.hero-wordmark{width:100%;font-size:14vw}.offer-masthead-inner{width:calc(100% - 40px);min-height:0;padding:64px 0 80px}#accueil .offer-masthead-copy h1{font-size:clamp(2.9rem,11vw,4.2rem)!important}}
 </style>
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
@@ -1004,7 +1003,7 @@ function Hero({ onVideoReady }) {
 
 function ConversionHero() {
   function openOffer(event) {
-    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || window.matchMedia("(prefers-reduced-motion: reduce)").matches || "CSSViewTransitionRule" in window) return;
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const link = event.currentTarget;
     const rect = link.getBoundingClientRect();
     if (!rect.width || !rect.height || !link.animate) return;
@@ -1018,11 +1017,11 @@ function ConversionHero() {
     const animation = overlay.animate([
       { left: `${rect.left}px`, top: `${rect.top}px`, width: `${rect.width}px`, height: `${rect.height}px`, borderRadius: "0" },
       { left: "0px", top: "0px", width: `${window.innerWidth}px`, height: `${window.innerHeight}px`, borderRadius: "0" },
-    ], { duration: 520, easing: "cubic-bezier(.22,.74,.24,1)", fill: "forwards" });
+    ], { duration: 1000, easing: "cubic-bezier(.4,0,.2,1)", fill: "forwards" });
     let navigated = false;
     const navigate = () => { if (!navigated) { navigated = true; window.location.assign(destination); } };
     animation.finished.then(navigate, navigate);
-    window.setTimeout(navigate, 800);
+    window.setTimeout(navigate, 1500);
     window.addEventListener("pageshow", () => overlay.remove(), { once: true });
   }
   return (
@@ -1051,7 +1050,7 @@ function ConversionHero() {
           </a>
           <a className="offer-card" href="domains/maison-connectee.html" onClick={openOffer} style={{ viewTransitionName: "offer-nas" }}>
             <img src="assets/service-nas-hd.png" alt="" />
-            <span className="offer-card-copy"><span><span className="offer-card-label">Stockage & maison connectée</span><span className="offer-card-title">Vos fichiers et votre maison connectés.</span></span><b aria-hidden="true">↗</b></span>
+            <span className="offer-card-copy"><span><span className="offer-card-label">Stockage & maison connectée</span><span className="offer-card-title">Vos fichiers et vos photos, chez vous.</span></span><b aria-hidden="true">↗</b></span>
           </a>
         </nav>
       </div>
