@@ -17,7 +17,7 @@ const checks = [
   ["styles Tailwind locales", html.includes('href="tailwind.css"') && !html.includes("cdn.tailwindcss.com")],
   ["marque complète visible", html.includes("ORELLANATECH")],
   ["trois offres directes", offerCardCount === 3 && html.includes("domains/web-presence.html") && html.includes("domains/assistance-informatique.html") && html.includes("domains/maison-connectee.html") && !html.includes("hero-service-hub")],
-  ["visuel studio présent", html.includes("assets/intro-studio-cold.png")],
+  ["bandeau typographique présent", html.includes("hero-wordmark-band") && html.includes("OrellanaTech")],
   ["transition zoom entre les pages", html.includes("@view-transition") && domainCss.includes(".hero.offer-web{view-transition-name:offer-web}") && domainCss.includes(".hero.offer-pc{view-transition-name:offer-pc}") && domainCss.includes(".hero.offer-nas{view-transition-name:offer-nas}")],
   ["ancienne URL redirigée en HTTPS", deployConfig.includes("location = /domains/outils-sur-mesure.html") && deployConfig.includes("return 301 https://orellanatech.fr/domains/web-presence.html")],
   ["appel direct disponible", html.includes("tel:+33771598081")],
