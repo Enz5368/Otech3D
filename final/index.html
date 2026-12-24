@@ -1211,7 +1211,7 @@ function PortfolioSection() {
           </div>
         </div>
         <div id="portfolio-track" ref={track} onScroll={updateEdges} tabIndex={0} role="region" aria-label="Projets réalisés" className="portfolio-grid mt-8">
-          {REALISATIONS.map((project, index) => (
+          {REALISATIONS.slice().reverse().map((project, index) => (
             <Reveal key={project.title} delay={index * 0.08}>
               <a href={project.href} target="_blank" rel="noopener noreferrer" className="portfolio-card group block overflow-hidden rounded-2xl border border-black/10 bg-white shadow-none">
                 <img src={project.image} alt="" loading="lazy" className="h-52 w-full object-cover" />
