@@ -328,6 +328,27 @@
   footer details{color:#141b2d}
   :focus-visible{outline:3px solid #ff5a4e;outline-offset:3px}
   @media(max-width:700px){header nav{width:calc(100% - 40px);padding:14px 0!important}#main-navigation{background:#f4f1ea!important}.offer-masthead{min-height:calc(100svh - 68px)}.offer-masthead-inner{width:calc(100% - 40px);padding:70px 0}.offer-masthead-image{position:absolute;aspect-ratio:auto}.offer-masthead-copy h1{font-size:clamp(3.2rem,13vw,5rem)!important}#services.offer-picker{width:calc(100% - 40px);padding:80px 0}.offer-card{min-height:230px}#realisations,#contact{padding-block:80px}#realisations>.mx-auto,#contact>.mx-auto,footer>.mx-auto{width:100%}}
+  /* Shared section grid and matching card dimensions. */
+  #services.offer-picker,#realisations>.mx-auto,#contact>.mx-auto,footer>.mx-auto{width:min(calc(100% - 10vw),1400px);max-width:1400px!important;padding-left:0;padding-right:0}
+  #services.offer-picker{min-height:calc(100svh - 76px);display:flex;flex-direction:column;justify-content:center;scroll-margin-top:76px}
+  #realisations,#contact{min-height:calc(100svh - 76px);display:flex;align-items:center;scroll-margin-top:76px}
+  .offer-cards{grid-auto-rows:1fr}
+  .offer-card{height:100%;min-height:clamp(270px,30vw,410px)}
+  .portfolio-grid{align-items:stretch}
+  .portfolio-grid>div{height:100%}
+  #realisations .portfolio-card{display:flex;height:100%;flex-direction:column}
+  .portfolio-card>img{width:100%;height:auto;aspect-ratio:1.7;object-fit:cover}
+  .portfolio-card-body{display:flex;flex:1;flex-direction:column}
+  .portfolio-card-body p{flex:1}
+  .portfolio-card-body span{margin-top:24px}
+  #contact>.mx-auto{align-items:start}
+  #contact form input,#contact form textarea{min-width:0}
+  @media(max-width:767px){
+    #services.offer-picker,#realisations>.mx-auto,#contact>.mx-auto,footer>.mx-auto{width:calc(100% - 40px)}
+    #services.offer-picker,#realisations,#contact{min-height:calc(100svh - 68px);padding-block:80px;scroll-margin-top:68px}
+    .offer-cards{grid-template-columns:1fr;gap:12px}
+    .offer-card{min-height:230px}
+  }
 </style>
 <script src="https://cdn.tailwindcss.com"></script>
 <script>
@@ -1121,12 +1142,12 @@ function PortfolioSection() {
           <h2 className="text-3xl font-extrabold tracking-tight sm:text-4xl">Réalisations</h2>
           <p className="mt-3 text-ink/65">Découvrez quelques projets en ligne.</p>
         </Reveal>
-        <div className="mt-8 grid gap-5 md:grid-cols-3">
+        <div className="portfolio-grid mt-8 grid gap-5 md:grid-cols-3">
           {REALISATIONS.map((project, index) => (
             <Reveal key={project.title} delay={index * 0.08}>
-              <a href={project.href} target="_blank" rel="noopener noreferrer" className="group block overflow-hidden rounded-2xl border border-black/10 bg-white shadow-none">
+              <a href={project.href} target="_blank" rel="noopener noreferrer" className="portfolio-card group block overflow-hidden rounded-2xl border border-black/10 bg-white shadow-none">
                 <img src={project.image} alt="" loading="lazy" className="h-52 w-full object-cover" />
-                <div className="p-6">
+                <div className="portfolio-card-body p-6">
                   <h3 className="text-lg font-bold text-ink">{project.title}</h3>
                   <p className="mt-2 text-ink/65">{project.text}</p>
                   <span className="mt-4 inline-block font-semibold text-brand-cyan">Consulter le projet</span>

@@ -24,3 +24,10 @@
 .hero p.lead{color:#f4f1ea}.button.secondary{color:#fff;border-color:#fff}
 .section,.offer-hero + .section{background:#f4f1ea;padding-block:125px}.service{border-color:#d6d1c9;background:#fff}.service span,.footer a{color:#9e3029}.footer{background:#141b2d;color:#f4f1ea}.footer a{color:#f4f1ea}.service:focus-visible,a:focus-visible{outline:3px solid #ff5a4e;outline-offset:3px}
 @media(max-width:680px){.section,.offer-hero + .section{padding-block:80px}}
+.nav,.hero-inner,.section-inner,.footer-inner{width:min(calc(100% - 10vw),1400px);max-width:1400px}
+.hero.offer-hero{min-height:calc(100svh - 76px);padding-inline:0}
+.footer{padding-inline:0}
+.offer-hero + .section{min-height:calc(100svh - 76px);display:flex;align-items:center;padding-inline:0}
+.services{align-items:stretch;grid-auto-rows:1fr}
+.service{height:100%;gap:24px}
+@media(max-width:680px){.nav,.hero-inner,.section-inner,.footer-inner{width:calc(100% - 40px)}.hero.offer-hero{min-height:calc(100svh - 68px);padding-inline:0}.offer-hero + .section{min-height:calc(100svh - 68px)}.services{grid-auto-rows:auto}.service{min-height:150px}}
