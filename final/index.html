@@ -302,8 +302,8 @@
   header{background:#f4f1ea!important;border-color:rgba(20,27,45,.12)!important;backdrop-filter:none!important}
   @media(prefers-reduced-motion:no-preference){
     header.navigation-transition{overflow:hidden}
-    header.navigation-transition::after{content:"";position:absolute;inset:-50% auto -50% 0;width:70%;z-index:65;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(20,27,45,.09) 40%,rgba(255,90,78,.23) 65%,transparent);border-radius:45% 55% 40% 60%;animation:nav-wave var(--nav-transition-duration,1000ms) cubic-bezier(.4,0,.2,1) both}
-    @keyframes nav-wave{from{transform:translateX(-110%)}to{transform:translateX(250%)}}
+    header.navigation-transition::after{content:"";position:absolute;inset:-50% auto -50% 0;width:140%;z-index:65;pointer-events:none;background:linear-gradient(90deg,#141b2d 0%,#141b2d 88%,#ff5a4e 100%);border-radius:0 40% 40% 0;animation:nav-cover .22s ease-out both}
+    @keyframes nav-cover{from{transform:translateX(-110%)}to{transform:translateX(0)}}
   }
   header nav{max-width:1400px!important;width:90%;padding:20px 0!important}
   header nav>a{color:#141b2d!important;letter-spacing:-.03em}
@@ -1034,7 +1034,6 @@ function ConversionHero() {
     const duration = 1000;
     const header = document.querySelector("header");
     if (header) {
-      header.style.setProperty("--nav-transition-duration", `${duration}ms`);
       header.classList.add("navigation-transition");
     }
     const destinationHeaderHeight = window.matchMedia("(max-width: 680px)").matches ? 68 : 76;
