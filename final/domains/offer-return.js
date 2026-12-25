@@ -14,20 +14,18 @@
     } catch { return; }
     event.preventDefault();
     returning = true;
-    let started = false;
-    const depart = () => {
-      if (started) return;
-      started = true;
-      document.documentElement.classList.add('return-leaving');
-      window.setTimeout(() => location.assign(destination.href), 380);
+    document.documentElement.classList.add('return-leaving');
+    const startY = window.scrollY;
+    const duration = startY < 3 ? 100 : 190;
+    const start = performance.now();
+    const moveToHero = now => {
+      const progress = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      window.scrollTo({ top: startY * (1 - eased), behavior: 'instant' });
+      if (progress < 1) requestAnimationFrame(moveToHero);
+      else location.assign(destination.href);
     };
-    if (window.scrollY < 3) {
-      depart();
-    } else {
-      window.addEventListener('scrollend', depart, { once: true });
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      window.setTimeout(depart, 1100);
-    }
+    requestAnimationFrame(moveToHero);
   });
   window.addEventListener('pageshow', event => {
     if (event.persisted) {

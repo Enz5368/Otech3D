@@ -40,4 +40,5 @@
 .offers-return{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:underline;text-decoration-color:#ff5a4e;text-decoration-thickness:2px;text-underline-offset:6px}
 
 .topbar{position:sticky;top:0;z-index:60}
-@media(prefers-reduced-motion:no-preference){.return-leaving .hero-inner,.return-leaving .nav-links{opacity:0;filter:blur(5px);transition:opacity .35s ease,filter .35s ease}}
+@media(prefers-reduced-motion:no-preference){.return-leaving .hero-inner,.return-leaving .nav-links{opacity:0;filter:blur(5px);transition:opacity .12s ease,filter .12s ease}}
+html.return-leaving{scroll-behavior:auto!important}
