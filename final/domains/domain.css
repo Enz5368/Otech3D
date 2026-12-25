@@ -48,3 +48,5 @@ html.return-scrolling{scroll-behavior:auto!important}
 
 .return-scrolling .hero{view-transition-name:none}
 .return-scrolling::view-transition-group(root),.return-scrolling::view-transition-old(root),.return-scrolling::view-transition-new(root){animation-duration:1ms!important}
+
+.section-actions{display:flex;flex-wrap:wrap;gap:.75rem}.section-actions .button-outline{background:transparent;color:#141b2d;border-color:#141b2d}.section-actions .button-outline:hover{background:#141b2d;color:#f4f1ea}
