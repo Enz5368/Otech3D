@@ -302,8 +302,8 @@
   header{background:#f4f1ea!important;border-color:rgba(20,27,45,.12)!important;backdrop-filter:none!important}
   @media(prefers-reduced-motion:no-preference){
     header.navigation-transition{overflow:hidden}
-    header.navigation-transition::after{content:"";position:absolute;inset:-50% auto -50% 0;width:140%;z-index:65;pointer-events:none;background:linear-gradient(90deg,#141b2d 0%,#141b2d 88%,#ff5a4e 100%);border-radius:0 40% 40% 0;animation:nav-cover .22s ease-out both}
-    @keyframes nav-cover{from{transform:translateX(-110%)}to{transform:translateX(0)}}
+    header.navigation-transition::after{content:"";position:absolute;inset:0;z-index:65;pointer-events:none;background:linear-gradient(108deg,#141b2d 0%,#19253d 76%,#9f4b4d 100%);animation:nav-cover .4s cubic-bezier(.22,1,.36,1) both}
+    @keyframes nav-cover{0%{clip-path:polygon(0 0,0 0,0 25%,0 50%,0 75%,0 100%,0 100%)}50%{clip-path:polygon(0 0,48% 0,53% 25%,48% 50%,42% 75%,46% 100%,0 100%)}100%{clip-path:polygon(0 0,100% 0,100% 25%,100% 50%,100% 75%,100% 100%,0 100%)}}
   }
   header nav{max-width:1400px!important;width:90%;padding:20px 0!important}
   header nav>a{color:#141b2d!important;letter-spacing:-.03em}
