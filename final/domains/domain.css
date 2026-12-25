@@ -41,7 +41,7 @@
 
 .topbar{position:sticky;top:0;z-index:60}
 @media(prefers-reduced-motion:no-preference){
-  .hero-inner,.nav-links{transition:opacity .17s ease,filter .17s ease}
-  .return-leaving .hero-inner,.return-leaving .nav-links{animation:none;opacity:0;filter:blur(7px)}
+  .hero-inner,.nav-links{transition:opacity .48s ease-in,filter .42s ease-out}
+  .return-leaving .hero-inner,.return-leaving .nav-links{animation:none;opacity:0;filter:blur(9px)}
 }
 html.return-scrolling{scroll-behavior:auto!important}

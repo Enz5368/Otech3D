@@ -16,7 +16,7 @@
     returning = true;
     document.documentElement.classList.add('return-scrolling');
     const startY = window.scrollY;
-    const duration = startY < 3 ? 100 : 190;
+    const duration = startY < 3 ? 1 : 300;
     const start = performance.now();
     const moveToHero = now => {
       const progress = Math.min(1, (now - start) / duration);
@@ -25,7 +25,7 @@
       if (progress < 1) requestAnimationFrame(moveToHero);
       else {
         document.documentElement.classList.add('return-leaving');
-        window.setTimeout(() => location.assign(destination.href), 180);
+        window.setTimeout(() => location.assign(destination.href), 500);
       }
     };
     requestAnimationFrame(moveToHero);
