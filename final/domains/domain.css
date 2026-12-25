@@ -36,3 +36,5 @@
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 @media(max-width:767px){.topbar{height:68px}.nav{width:calc(100% - 40px)}.hero.offer-hero{min-height:calc(100svh - 68px)}.nav-links a:not(.quote){display:none}.nav-links .quote{padding:.65rem;font-size:.82rem}}
 @media(prefers-reduced-motion:no-preference){.offer-arrival .nav-links{animation:nav-soft-in .5s ease both}@keyframes nav-soft-in{from{opacity:0;filter:blur(5px)}to{opacity:1;filter:blur(0)}}}
+
+.offers-return{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:underline;text-decoration-color:#ff5a4e;text-decoration-thickness:2px;text-underline-offset:6px}
