@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 706" role="img" aria-label="EPAnoi, montage vidéo">
+<rect width="1200" height="706" fill="#300606"/>
+<path d="M740 0h460v706H740z" fill="#6e0101"/>
+<path d="M820 117h276v442H820z" fill="none" stroke="#e9c7bc" stroke-opacity=".35" stroke-width="2"/>
+<path d="M869 156h276v442H869z" fill="none" stroke="#e9c7bc" stroke-opacity=".17" stroke-width="2"/>
+<circle cx="958" cy="353" r="58" fill="#f4f1ea"/><path d="m943 324 46 29-46 29z" fill="#6e0101"/>
+<text x="92" y="300" fill="#f4f1ea" font-family="Arial,sans-serif" font-size="124" font-weight="800" letter-spacing="-7">EPANOI<tspan fill="#e86452">.</tspan></text>
+<text x="99" y="361" fill="#eadad4" font-family="Arial,sans-serif" font-size="23" font-weight="600" letter-spacing="4">MONTAGE VIDÉO · CRÉATEURS</text>
+<path d="M100 405h150" stroke="#e86452" stroke-width="5"/>
+</svg>

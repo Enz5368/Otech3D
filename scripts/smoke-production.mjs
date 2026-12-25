@@ -36,6 +36,7 @@ const requiredFiles = [
   "assets/intro-studio-cold.png",
   "assets/cart-basket-ai.png",
   "assets/camille-mathieu-portfolio.jpg",
+  "assets/epanoi-projet.svg",
   "assets/matheo-hemidy-chef.jpg",
   "services/domotique-legere.html",
   "services/logiciels-sur-mesure.html",
