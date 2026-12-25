@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>if(['#services','#realisations','#contact'].includes(location.hash))document.documentElement.classList.add('anchor-arrival');</script>
 <title>OrellanaTech — Services Informatiques & Sites Web · Grenoble</title>
 <meta name="description" content="OrellanaTech : réparation PC/Mac, montage PC, NAS, domotique, sites web, logiciels sur mesure et cartes de visite autour de Grenoble. Devis gratuit en ligne.">
 <link rel="canonical" href="https://orellanatech.fr/">
@@ -239,6 +240,7 @@
   #realisations a { border-radius:4px; box-shadow:none; }
   :focus-visible { outline:2px solid #0071e3; outline-offset:3px; }
   html{scroll-behavior:auto}
+  @media(prefers-reduced-motion:no-preference){.anchor-arrival main{animation:anchor-arrival .35s ease-out both}@keyframes anchor-arrival{from{opacity:0}to{opacity:1}}}
   main>section{min-height:calc(100svh - 76px);scroll-margin-top:76px}
   #accueil{min-height:calc(100svh - 76px);height:auto;display:flex;flex-direction:column;background:#f4f7fa;color:#102a3c}
   .offer-masthead{display:grid;min-height:clamp(385px,44svh,480px);align-items:center;background:#081b2a;color:#fff}
@@ -413,7 +415,7 @@
 <script src="https://unpkg.com/@babel/standalone@7.25.6/babel.min.js"></script>
 
 <script type="text/babel" data-type="module" data-presets="react">
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 
 /* ============================== Data ============================== */
@@ -1735,6 +1737,14 @@ function CartSection({ cartApi }) {
 }
 
 function App() {
+  useLayoutEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (!["services", "realisations", "contact"].includes(id)) return;
+    const target = document.getElementById(id);
+    if (!target) return;
+    const headerHeight = document.querySelector("header")?.getBoundingClientRect().height || 0;
+    window.scrollTo({ top: window.scrollY + target.getBoundingClientRect().top - headerHeight, behavior: "instant" });
+  }, []);
   return (
     <>
       <Header />
