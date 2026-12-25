@@ -109,7 +109,7 @@ html = html
     '<script src="https://unpkg.com/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>',
     "",
   )
-  .replace(jsxPattern, () => `<script>${compiled.outputFiles[0].text}</script>`)
+  .replace(jsxPattern, () => `<script data-home-app>${compiled.outputFiles[0].text}</script>`)
   .replace(/<!--[\s\S]*?-->/g, "")
   .replace(/\n\s*\n/g, "\n");
 
