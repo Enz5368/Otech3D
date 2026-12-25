@@ -10,6 +10,10 @@ try {
   if (data && Date.now() - data.time < 10000 && ['web-presence','assistance-informatique','maison-connectee'].includes(data.offer) && ['services','realisations','contact'].includes(location.hash.slice(1)) && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     window.__offerReturn = data;
     document.documentElement.classList.add('offer-returning');
+    const transitionStyle = document.createElement('style');
+    transitionStyle.id = 'return-view-transition';
+    transitionStyle.textContent = '@view-transition{navigation:auto}::view-transition-group(root),::view-transition-old(root),::view-transition-new(root){animation-duration:1ms!important}';
+    document.head.appendChild(transitionStyle);
   } else if (['#services','#realisations','#contact'].includes(location.hash)) document.documentElement.classList.add('anchor-arrival');
 } catch { /* The regular anchor navigation remains available. */ }
 </script>
@@ -306,6 +310,12 @@ try {
     #pourquoi,#fonctionnement{padding-block:5rem}
   }
   @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}::view-transition-group(offer-web),::view-transition-group(offer-pc),::view-transition-group(offer-nas),::view-transition-new(offer-web),::view-transition-new(offer-pc),::view-transition-new(offer-nas){animation-duration:1ms!important}}
+  .offer-returning .offer-card{view-transition-name:none!important}
+  .offer-returning body{background:#f4f1ea!important}
+  .return-preload-header{position:fixed;z-index:61;top:0;left:0;width:100%;height:76px;background:#f4f1ea;border-bottom:1px solid rgba(20,27,45,.12)}
+  .return-preload-header div{width:min(calc(100% - 10vw),1400px);height:100%;margin:auto;display:flex;align-items:center;gap:.65rem;color:#141b2d;font:800 16px/1 'DM Sans',Arial,sans-serif}
+  .return-preload-header img{width:34px;height:34px;object-fit:contain}
+  @media(max-width:767px){.return-preload-header{height:68px}.return-preload-header div{width:calc(100% - 40px)}}
   .return-overlay{position:fixed;z-index:55;inset:76px 0 0;background:#141b2d center/cover no-repeat;pointer-events:none;overflow:hidden}
   .return-overlay::after{z-index:1;content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,27,45,.95),rgba(20,27,45,.7) 58%,rgba(20,27,45,.28));transition:opacity .5s ease}
   .return-overlay.is-shrinking::after{opacity:0}
@@ -433,7 +443,12 @@ if (window.__offerReturn) {
   overlay.setAttribute('aria-hidden', 'true');
   overlay.style.backgroundImage = `url("assets/${images[window.__offerReturn.offer]}")`;
   document.body.appendChild(overlay);
-  window.setTimeout(() => { overlay.remove(); document.documentElement.classList.remove('offer-returning'); }, 7000);
+  const placeholder = document.createElement('div');
+  placeholder.className = 'return-preload-header';
+  placeholder.setAttribute('aria-hidden', 'true');
+  placeholder.innerHTML = '<div><img src="assets/logo-sts.png" alt=""><span>ORELLANATECH</span></div>';
+  document.body.appendChild(placeholder);
+  window.setTimeout(() => { overlay.remove(); placeholder.remove(); document.documentElement.classList.remove('offer-returning'); }, 7000);
 }
 </script>
 <div id="root"></div>
@@ -1784,6 +1799,7 @@ function App() {
       const overlay = document.querySelector(".return-overlay");
       const card = Array.from(document.querySelectorAll(".offer-card")).find(link => link.getAttribute("href") === `domains/${returning.offer}.html`);
       if (overlay && card && overlay.animate) {
+        document.querySelector(".return-preload-header")?.remove();
         const header = document.querySelector("header");
         const headerHeight = header?.getBoundingClientRect().height || 0;
         const cardTop = window.scrollY + card.getBoundingClientRect().top;
@@ -1827,6 +1843,7 @@ function App() {
         return;
       }
       overlay?.remove();
+      document.querySelector(".return-preload-header")?.remove();
       document.documentElement.classList.remove("offer-returning");
     }
     if (!["services", "realisations", "contact"].includes(id)) return;

@@ -45,3 +45,6 @@
   .return-leaving .hero-inner,.return-leaving .nav-links{animation:none;opacity:0;filter:blur(9px)}
 }
 html.return-scrolling{scroll-behavior:auto!important}
+
+.return-scrolling .hero{view-transition-name:none}
+.return-scrolling::view-transition-group(root),.return-scrolling::view-transition-old(root),.return-scrolling::view-transition-new(root){animation-duration:1ms!important}
