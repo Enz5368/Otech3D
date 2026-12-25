@@ -14,7 +14,7 @@
     } catch { return; }
     event.preventDefault();
     returning = true;
-    document.documentElement.classList.add('return-leaving');
+    document.documentElement.classList.add('return-scrolling');
     const startY = window.scrollY;
     const duration = startY < 3 ? 100 : 190;
     const start = performance.now();
@@ -23,14 +23,17 @@
       const eased = 1 - Math.pow(1 - progress, 3);
       window.scrollTo({ top: startY * (1 - eased), behavior: 'instant' });
       if (progress < 1) requestAnimationFrame(moveToHero);
-      else location.assign(destination.href);
+      else {
+        document.documentElement.classList.add('return-leaving');
+        window.setTimeout(() => location.assign(destination.href), 180);
+      }
     };
     requestAnimationFrame(moveToHero);
   });
   window.addEventListener('pageshow', event => {
     if (event.persisted) {
       returning = false;
-      document.documentElement.classList.remove('return-leaving');
+      document.documentElement.classList.remove('return-scrolling', 'return-leaving');
     }
   });
 })();
