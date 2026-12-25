@@ -3,7 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script>if(['#services','#realisations','#contact'].includes(location.hash))document.documentElement.classList.add('anchor-arrival');</script>
+<script>
+try {
+  const data = JSON.parse(sessionStorage.getItem('offer-return') || 'null');
+  sessionStorage.removeItem('offer-return');
+  if (data && Date.now() - data.time < 10000 && ['web-presence','assistance-informatique','maison-connectee'].includes(data.offer) && ['services','realisations','contact'].includes(location.hash.slice(1)) && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    window.__offerReturn = data;
+    document.documentElement.classList.add('offer-returning');
+  } else if (['#services','#realisations','#contact'].includes(location.hash)) document.documentElement.classList.add('anchor-arrival');
+} catch { /* The regular anchor navigation remains available. */ }
+</script>
 <title>OrellanaTech — Services Informatiques & Sites Web · Grenoble</title>
 <meta name="description" content="OrellanaTech : réparation PC/Mac, montage PC, NAS, domotique, sites web, logiciels sur mesure et cartes de visite autour de Grenoble. Devis gratuit en ligne.">
 <link rel="canonical" href="https://orellanatech.fr/">
@@ -297,6 +306,13 @@
     #pourquoi,#fonctionnement{padding-block:5rem}
   }
   @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}::view-transition-group(offer-web),::view-transition-group(offer-pc),::view-transition-group(offer-nas),::view-transition-new(offer-web),::view-transition-new(offer-pc),::view-transition-new(offer-nas){animation-duration:1ms!important}}
+  .return-overlay{position:fixed;z-index:55;inset:76px 0 0;background:#141b2d center/cover no-repeat;pointer-events:none;overflow:hidden}
+  .return-overlay::after{z-index:1;content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,27,45,.95),rgba(20,27,45,.7) 58%,rgba(20,27,45,.28));transition:opacity .85s ease}
+  .return-overlay.is-shrinking::after{opacity:0}
+  .return-card-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,24,36,.04) 18%,rgba(8,24,36,.8) 100%);opacity:0}
+  .return-overlay .offer-card-copy{position:absolute;z-index:2;left:24px;right:24px;bottom:24px;opacity:0;color:#fff}
+  .offer-returning #main-navigation,.offer-returning .nav-menu-button{opacity:0;filter:blur(5px)}
+  @media(max-width:767px){.return-overlay{top:68px}}
   /* Editorial layout inspired by Mathéo Hemidy. */
   body{font-family:'DM Sans',sans-serif;color:#141b2d;background:#f4f1ea}
   header{height:76px;background:#f4f1ea!important;border-color:rgba(20,27,45,.12)!important;backdrop-filter:none!important}
@@ -408,6 +424,17 @@
 </script>
 </head>
 <body class="bg-bg font-sans text-ink antialiased selection:bg-brand-amber selection:text-white">
+<script>
+if (window.__offerReturn) {
+  const images = {'web-presence':'service-web-hd.png','assistance-informatique':'service-pc-build-hd.png','maison-connectee':'service-nas-hd.png'};
+  const overlay = document.createElement('div');
+  overlay.className = 'return-overlay';
+  overlay.setAttribute('aria-hidden', 'true');
+  overlay.style.backgroundImage = `url("assets/${images[window.__offerReturn.offer]}")`;
+  document.body.appendChild(overlay);
+  window.setTimeout(() => { overlay.remove(); document.documentElement.classList.remove('offer-returning'); }, 7000);
+}
+</script>
 <div id="root"></div>
 
 <script type="importmap">
@@ -1751,6 +1778,42 @@ function CartSection({ cartApi }) {
 function App() {
   useLayoutEffect(() => {
     const id = window.location.hash.slice(1);
+    const returning = window.__offerReturn;
+    if (returning) {
+      const overlay = document.querySelector(".return-overlay");
+      const card = Array.from(document.querySelectorAll(".offer-card")).find(link => link.getAttribute("href") === `domains/${returning.offer}.html`);
+      if (overlay && card && overlay.animate) {
+        const header = document.querySelector("header");
+        const headerHeight = header?.getBoundingClientRect().height || 0;
+        const cardTop = window.scrollY + card.getBoundingClientRect().top;
+        window.scrollTo({ top: Math.max(0, cardTop - headerHeight - Math.max(16, (window.innerHeight - headerHeight - card.offsetHeight) / 2)), behavior: "instant" });
+        const rect = card.getBoundingClientRect();
+        const start = overlay.getBoundingClientRect();
+        card.style.visibility = "hidden";
+        const shade = document.createElement("span");
+        shade.className = "return-card-shade";
+        const copy = card.querySelector(".offer-card-copy")?.cloneNode(true);
+        overlay.appendChild(shade);
+        if (copy) overlay.appendChild(copy);
+        shade.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 950, easing: "ease", fill: "forwards" });
+        copy?.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: 650, easing: "ease", fill: "forwards" });
+        overlay.classList.add("is-shrinking");
+        const animation = overlay.animate([
+          { left: `${start.left}px`, top: `${start.top}px`, width: `${start.width}px`, height: `${start.height}px` },
+          { left: `${rect.left}px`, top: `${rect.top}px`, width: `${rect.width}px`, height: `${rect.height}px` },
+        ], { duration: 950, easing: "cubic-bezier(.4,0,.2,1)", fill: "forwards" });
+        const finish = () => {
+          card.style.visibility = "";
+          overlay.remove();
+          document.documentElement.classList.remove("offer-returning");
+          scrollToId(id);
+        };
+        animation.finished.then(finish, finish);
+        return;
+      }
+      overlay?.remove();
+      document.documentElement.classList.remove("offer-returning");
+    }
     if (!["services", "realisations", "contact"].includes(id)) return;
     const target = document.getElementById(id);
     if (!target) return;
