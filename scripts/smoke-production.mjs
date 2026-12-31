@@ -15,6 +15,7 @@ const checks = [
   ["Babel absent du build", !html.includes("babel.min.js")],
   ["imports ESM externes absents", !html.includes("https://esm.sh/")],
   ["styles Tailwind locales", html.includes('href="tailwind.css"') && !html.includes("cdn.tailwindcss.com")],
+  ["icône du site déclarée", html.includes('href="assets/favicon-orellanatech.png"')],
   ["marque complète visible", html.includes("ORELLANATECH")],
   ["trois offres directes", offerCardCount === 3 && html.includes("domains/web-presence.html") && html.includes("domains/assistance-informatique.html") && html.includes("domains/maison-connectee.html") && !html.includes("hero-service-hub")],
   ["bandeau typographique présent", html.includes("hero-wordmark-band") && html.includes("OrellanaTech")],
@@ -33,6 +34,7 @@ for (const [label, passed] of checks) {
 const requiredFiles = [
   "tailwind.css",
   "assets/logo-sts.png",
+  "assets/favicon-orellanatech.png",
   "assets/intro-studio-cold.png",
   "assets/cart-basket-ai.png",
   "assets/camille-mathieu-portfolio.jpg",

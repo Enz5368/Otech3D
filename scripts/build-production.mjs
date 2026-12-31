@@ -11,6 +11,7 @@ const outputRoot = join(projectRoot, "deploy-dist");
 const assets = [
   "camille-mathieu-portfolio.jpg",
   "epanoi-projet.svg",
+  "favicon-orellanatech.png",
   "icon-business-card.svg",
   "icon-nas.svg",
   "icon-pc-build.svg",
